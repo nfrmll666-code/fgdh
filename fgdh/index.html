@@ -1,0 +1,2070 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <title>YuStore — Магазин техники Apple</title>
+  <meta name="description" content="Официальный Telegram Mini App магазина YuStore (@yustoreshop): оригинальная техника Apple, Trade-In и доставка по России." />
+  <meta name="theme-color" content="#f6f5f1" media="(prefers-color-scheme: light)" />
+  <meta name="theme-color" content="#09090b" media="(prefers-color-scheme: dark)" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600&family=Manrope:wght@400;500;600;700;800&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet" />
+  <style>
+:root {
+  --bg: #f6f5f1;
+  --surface: #ffffff;
+  --elevated: #efede7;
+  --text: #111317;
+  --muted: #585c65;
+  --border: rgba(17, 19, 23, 0.08);
+  --gold: #9e7b42;
+  --btn-bg: #111317;
+  --btn-text: #ffffff;
+  --header-bg: rgba(246, 245, 241, 0.88);
+}
+
+html.dark {
+  --bg: #09090b;
+  --surface: #121316;
+  --elevated: #1a1c21;
+  --text: #f5f4f0;
+  --muted: #9ca0aa;
+  --border: rgba(255, 255, 255, 0.09);
+  --gold: #d2b278;
+  --btn-bg: #f5f4f0;
+  --btn-text: #09090b;
+  --header-bg: rgba(9, 9, 11, 0.88);
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+  -webkit-tap-highlight-color: transparent;
+}
+
+html, body {
+  margin: 0;
+  padding: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: "Manrope", -apple-system, BlinkMacSystemFont, sans-serif;
+  min-height: 100dvh;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+button, input {
+  font: inherit;
+  color: inherit;
+}
+
+button {
+  cursor: pointer;
+  border: 0;
+  background: none;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.font-display {
+  font-family: "Playfair Display", Georgia, serif;
+}
+
+.mono {
+  font-family: "JetBrains Mono", ui-monospace, monospace;
+  font-variant-numeric: tabular-nums;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* GPU-accelerated Polo Atelier ambient background */
+.backdrop {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+  z-index: 0;
+}
+
+.beam-a, .beam-b {
+  position: absolute;
+  border-radius: 999px;
+  will-change: transform;
+}
+
+.beam-a {
+  top: -120px;
+  left: -90px;
+  width: 120vw;
+  max-width: 880px;
+  height: 320px;
+  background: radial-gradient(ellipse at center, rgba(184, 149, 88, 0.28) 0%, rgba(184, 149, 88, 0) 70%);
+  animation: beamA 18s ease-in-out infinite;
+}
+
+.beam-b {
+  top: 38%;
+  right: -100px;
+  width: 110vw;
+  max-width: 800px;
+  height: 360px;
+  background: radial-gradient(ellipse at center, rgba(59, 89, 132, 0.20) 0%, rgba(59, 89, 132, 0) 70%);
+  animation: beamB 22s ease-in-out infinite;
+}
+
+html.dark .beam-a, html.dark .beam-b {
+  opacity: 0.45;
+}
+
+.polo-lines {
+  position: absolute;
+  inset: 0;
+  opacity: 0.045;
+  background-image: repeating-linear-gradient(-35deg, transparent, transparent 46px, currentColor 46px, currentColor 47px);
+}
+
+@keyframes beamA {
+  0%, 100% { transform: translate3d(-3%, -2%, 0) rotate(-14deg) scale(1); }
+  50% { transform: translate3d(4%, 4%, 0) rotate(-10deg) scale(1.06); }
+}
+
+@keyframes beamB {
+  0%, 100% { transform: translate3d(4%, 3%, 0) rotate(15deg) scale(1.03); }
+  50% { transform: translate3d(-4%, -3%, 0) rotate(12deg) scale(0.98); }
+}
+
+@keyframes shimmer {
+  0% { transform: translate3d(-60%, 0, 0); }
+  100% { transform: translate3d(160%, 0, 0); }
+}
+
+@keyframes ringSpin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+@keyframes fadeUp {
+  from { opacity: 0; transform: translate3d(0, 10px, 0); }
+  to { opacity: 1; transform: translate3d(0, 0, 0); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .beam-a, .beam-b, .polo-shimmer, .story-ring-spin {
+    animation: none !important;
+  }
+}
+
+.topbar {
+  position: sticky;
+  top: 0;
+  z-index: 30;
+  height: 52px;
+  padding-top: env(safe-area-inset-top);
+  background: var(--header-bg);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border-bottom: 1px solid var(--border);
+}
+
+.topbar-inner {
+  max-width: 1120px;
+  margin: 0 auto;
+  height: 100%;
+  padding: 0 16px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+}
+
+.brand {
+  font-size: 20px;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  white-space: nowrap;
+}
+
+.desktop-nav {
+  display: none;
+  gap: 24px;
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--muted);
+}
+
+.desktop-nav button.active {
+  color: var(--text);
+  font-weight: 700;
+}
+
+.top-actions {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.icon-btn {
+  width: 44px;
+  height: 44px;
+  border-radius: 999px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  transition: transform 0.15s;
+}
+
+.icon-btn:active {
+  transform: scale(0.94);
+}
+
+.icon-btn.fav-active {
+  color: #f43f5e;
+  background: rgba(244, 63, 94, 0.12);
+}
+
+.dot-ind {
+  position: absolute;
+  top: 9px;
+  right: 9px;
+  width: 7px;
+  height: 7px;
+  border-radius: 999px;
+  background: var(--gold);
+}
+
+main {
+  position: relative;
+  z-index: 10;
+  max-width: 1120px;
+  width: 100%;
+  margin: 0 auto;
+  padding: 10px 0 calc(84px + env(safe-area-inset-bottom));
+}
+
+.stories-row {
+  display: flex;
+  gap: 14px;
+  overflow-x: auto;
+  padding: 6px 16px 10px;
+}
+
+.story-btn {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  flex-shrink: 0;
+}
+
+.story-ring {
+  position: relative;
+  width: 68px;
+  height: 68px;
+  border-radius: 999px;
+  padding: 2.5px;
+}
+
+.story-ring-spin {
+  position: absolute;
+  inset: 0;
+  border-radius: 999px;
+  background: conic-gradient(from 0deg, #b89558, #e6cc99, #7a5c2e, #b89558);
+  animation: ringSpin 16s linear infinite;
+}
+
+.story-ring.seen .story-ring-spin {
+  background: var(--border);
+  animation: none;
+}
+
+.story-thumb {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  border-radius: 999px;
+  overflow: hidden;
+  border: 2px solid var(--bg);
+  background: var(--elevated);
+}
+
+.story-thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.story-label {
+  font-size: 11px;
+  font-weight: 500;
+  color: var(--muted);
+  max-width: 74px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.hero-wrap {
+  padding: 4px 16px 12px;
+}
+
+.hero-card {
+  border-radius: 24px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  overflow: hidden;
+  animation: fadeUp 0.35s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.polo-bar {
+  height: 3px;
+  width: 100%;
+  background: var(--elevated);
+  overflow: hidden;
+  position: relative;
+}
+
+.polo-shimmer {
+  height: 100%;
+  width: 50%;
+  background: linear-gradient(90deg, transparent, var(--gold), transparent);
+  animation: shimmer 5.5s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+}
+
+.hero-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+}
+
+.hero-copy {
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  justify-content: space-between;
+}
+
+.hero-kicker {
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.hero-title {
+  font-size: clamp(24px, 4vw, 36px);
+  line-height: 1.12;
+  margin: 0;
+  font-weight: 600;
+  text-wrap: balance;
+}
+
+.hero-desc {
+  font-size: 13.5px;
+  line-height: 1.55;
+  color: var(--muted);
+  margin: 0;
+  max-width: 460px;
+}
+
+.hero-cta-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.btn-primary {
+  height: 44px;
+  padding: 0 18px;
+  border-radius: 14px;
+  background: var(--btn-bg);
+  color: var(--btn-text);
+  font-size: 13.5px;
+  font-weight: 600;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  white-space: nowrap;
+  transition: transform 0.15s;
+}
+
+.btn-primary:active {
+  transform: scale(0.97);
+}
+
+.btn-outline {
+  height: 44px;
+  padding: 0 16px;
+  border-radius: 14px;
+  border: 1px solid var(--border);
+  font-size: 13.5px;
+  font-weight: 500;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  white-space: nowrap;
+}
+
+.hero-proof {
+  padding-top: 10px;
+  border-top: 1px solid var(--border);
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.hero-media {
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+  background: var(--elevated);
+}
+
+.hero-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.search-box {
+  padding: 0 16px 10px;
+}
+
+.search-input {
+  width: 100%;
+  height: 44px;
+  padding: 0 16px;
+  border-radius: 14px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  font-size: 14px;
+  outline: none;
+}
+
+.cats-row {
+  display: flex;
+  gap: 8px;
+  overflow-x: auto;
+  padding: 4px 16px 8px;
+}
+
+.cat-btn {
+  height: 40px;
+  padding: 0 16px;
+  border-radius: 12px;
+  font-size: 12.5px;
+  font-weight: 600;
+  white-space: nowrap;
+  flex-shrink: 0;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  color: var(--muted);
+}
+
+.cat-btn.active {
+  background: var(--btn-bg);
+  color: var(--btn-text);
+  border-color: transparent;
+}
+
+.meta-bar {
+  padding: 6px 16px 10px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.sort-group {
+  display: flex;
+  gap: 2px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  padding: 3px;
+  border-radius: 12px;
+}
+
+.sort-btn {
+  padding: 5px 10px;
+  border-radius: 9px;
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--muted);
+}
+
+.sort-btn.active {
+  background: var(--btn-bg);
+  color: var(--btn-text);
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 12px;
+  padding: 0 16px;
+}
+
+.card {
+  border-radius: 18px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  transition: transform 0.2s;
+  animation: fadeUp 0.28s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.card:active {
+  transform: scale(0.985);
+}
+
+.card-media {
+  position: relative;
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+  background: var(--elevated);
+}
+
+.card-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.card-actions {
+  position: absolute;
+  top: 6px;
+  right: 6px;
+  display: flex;
+  gap: 4px;
+}
+
+.mini-pill-btn {
+  width: 36px;
+  height: 36px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.85);
+  color: #111317;
+  backdrop-filter: blur(8px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 14px;
+}
+
+html.dark .mini-pill-btn {
+  background: rgba(9, 9, 11, 0.72);
+  color: #f5f4f0;
+}
+
+.mini-pill-btn.active {
+  background: var(--gold);
+  color: #fff;
+}
+
+.mini-pill-btn.fav {
+  color: #f43f5e;
+}
+
+.card-body {
+  padding: 12px;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  text-align: left;
+}
+
+.card-kicker {
+  display: flex;
+  justify-content: space-between;
+  font-size: 11px;
+  color: var(--muted);
+  gap: 6px;
+}
+
+.card-new {
+  color: var(--gold);
+  font-weight: 600;
+}
+
+.card-title {
+  font-size: 15px;
+  font-weight: 700;
+  margin: 4px 0 2px;
+  line-height: 1.25;
+}
+
+.card-sub {
+  font-size: 12px;
+  color: var(--muted);
+  margin: 0;
+  display: -webkit-box;
+  -webkit-line-clamp: 1;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.card-foot {
+  margin-top: 10px;
+  padding-top: 8px;
+  border-top: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+}
+
+.price-now {
+  font-size: 14.5px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.price-old {
+  font-size: 11px;
+  color: var(--muted);
+  text-decoration: line-through;
+  margin-left: 4px;
+}
+
+.swatches {
+  display: flex;
+}
+
+.swatch-dot {
+  width: 11px;
+  height: 11px;
+  border-radius: 999px;
+  border: 1.5px solid var(--surface);
+  margin-left: -4px;
+}
+
+.panel-wrap {
+  padding: 8px 16px;
+}
+
+.panel {
+  border-radius: 24px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.opt-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 8px;
+}
+
+.opt-btn {
+  min-height: 44px;
+  padding: 8px 12px;
+  border-radius: 12px;
+  border: 1px solid var(--border);
+  font-size: 12.5px;
+  font-weight: 600;
+  text-align: left;
+}
+
+.opt-btn.active {
+  background: var(--btn-bg);
+  color: var(--btn-text);
+  border-color: transparent;
+}
+
+.result-box {
+  border-radius: 18px;
+  background: var(--bg);
+  border: 1px solid var(--border);
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.bottom-nav {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  z-index: 40;
+  background: var(--header-bg);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border-top: 1px solid var(--border);
+  padding-bottom: env(safe-area-inset-bottom);
+}
+
+.bottom-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  height: 58px;
+  align-items: center;
+}
+
+.nav-tab {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  height: 100%;
+  color: var(--muted);
+  font-size: 10px;
+  font-weight: 600;
+  gap: 3px;
+  position: relative;
+}
+
+.nav-tab.active {
+  color: var(--text);
+}
+
+.cart-badge {
+  position: absolute;
+  top: 6px;
+  right: calc(50% - 18px);
+  min-width: 16px;
+  height: 16px;
+  padding: 0 4px;
+  border-radius: 999px;
+  background: var(--gold);
+  color: #fff;
+  font-size: 10px;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+html.dark .cart-badge {
+  color: #09090b;
+}
+
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  background: rgba(0, 0, 0, 0.62);
+  backdrop-filter: blur(6px);
+  display: none;
+  align-items: flex-end;
+  justify-content: center;
+}
+
+.modal-backdrop.open {
+  display: flex;
+}
+
+.sheet {
+  width: 100%;
+  max-width: 680px;
+  max-height: 92dvh;
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 26px 26px 0 0;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  animation: sheetUp 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@keyframes sheetUp {
+  from { transform: translate3d(0, 40px, 0); opacity: 0; }
+  to { transform: translate3d(0, 0, 0); opacity: 1; }
+}
+
+.sheet-head {
+  padding: 12px 18px;
+  border-bottom: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  background: var(--surface);
+}
+
+.sheet-body {
+  padding: 16px 18px;
+  overflow-y: auto;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.sheet-foot {
+  padding: 12px 18px calc(14px + env(safe-area-inset-bottom));
+  border-top: 1px solid var(--border);
+  background: var(--surface);
+}
+
+.gallery-main {
+  aspect-ratio: 4 / 3;
+  border-radius: 18px;
+  overflow: hidden;
+  background: var(--surface);
+  border: 1px solid var(--border);
+}
+
+.gallery-main img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.thumbs {
+  display: flex;
+  gap: 8px;
+  overflow-x: auto;
+}
+
+.thumb-btn {
+  width: 64px;
+  height: 48px;
+  border-radius: 10px;
+  overflow: hidden;
+  flex-shrink: 0;
+  border: 2px solid transparent;
+  opacity: 0.65;
+}
+
+.thumb-btn.active {
+  border-color: var(--gold);
+  opacity: 1;
+}
+
+.thumb-btn img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.story-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  background: #000;
+  display: none;
+  align-items: center;
+  justify-content: center;
+}
+
+.story-overlay.open {
+  display: flex;
+}
+
+.story-frame {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  max-width: 430px;
+  max-height: 840px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  background: #111;
+}
+
+.story-bg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.story-scrim {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(0, 0, 0, 0.72) 0%, rgba(0, 0, 0, 0.12) 45%, rgba(0, 0, 0, 0.88) 100%);
+}
+
+.compare-float {
+  position: fixed;
+  bottom: calc(72px + env(safe-area-inset-bottom));
+  right: 16px;
+  z-index: 35;
+  display: none;
+  align-items: center;
+  gap: 6px;
+}
+
+.compare-float.show {
+  display: flex;
+}
+
+.footer {
+  padding: 20px 16px 8px;
+  border-top: 1px solid var(--border);
+  margin-top: 24px;
+  font-size: 12px;
+  color: var(--muted);
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.footer a {
+  text-decoration: underline;
+}
+
+@media (min-width: 768px) {
+  .desktop-nav { display: flex; }
+  .bottom-nav { display: none; }
+  main { padding-bottom: 40px; }
+  .hero-grid { grid-template-columns: 1fr 1fr; }
+  .hero-media { aspect-ratio: auto; min-height: 300px; }
+  .grid { grid-template-columns: repeat(3, 1fr); gap: 16px; }
+  .modal-backdrop { align-items: center; padding: 20px; }
+  .sheet { border-radius: 26px; }
+  .compare-float { bottom: 24px; right: 24px; }
+}
+
+@media (min-width: 1024px) {
+  .grid { grid-template-columns: repeat(4, 1fr); }
+}
+  </style>
+  <script src="https://telegram.org/js/telegram-web-app.js"></script>
+  <script>
+    (function () {
+      try {
+        var tg = window.Telegram && window.Telegram.WebApp;
+        var dark = tg && tg.colorScheme
+          ? tg.colorScheme === "dark"
+          : (window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches);
+        if (dark) document.documentElement.classList.add("dark");
+      } catch (e) {}
+    })();
+  </script>
+</head>
+<body>
+  <div class="backdrop" aria-hidden="true">
+    <div class="beam-a"></div>
+    <div class="beam-b"></div>
+    <div class="polo-lines"></div>
+  </div>
+
+  <header class="topbar">
+    <div class="topbar-inner">
+      <button type="button" class="brand font-display" onclick="switchTab('store')">YuStore</button>
+      <nav class="desktop-nav">
+        <button type="button" data-nav="store" class="active" onclick="switchTab('store')">Витрина</button>
+        <button type="button" data-nav="tradein" onclick="switchTab('tradein')">Trade-In</button>
+        <button type="button" data-nav="purchases" onclick="switchTab('purchases')">Покупки</button>
+        <button type="button" data-nav="cart" onclick="switchTab('cart')">Корзина <span id="desk-cart-count"></span></button>
+      </nav>
+      <div class="top-actions">
+        <button type="button" class="icon-btn" aria-label="Поиск" onclick="toggleSearch()">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+        </button>
+        <button type="button" id="fav-filter-btn" class="icon-btn" aria-label="Избранное" onclick="toggleFavFilter()">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></svg>
+          <span id="fav-dot" class="dot-ind" style="display:none"></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="app-main"></main>
+
+  <div id="compare-float" class="compare-float">
+    <button type="button" class="btn-primary" style="border-radius:999px;height:42px;box-shadow:0 8px 24px rgba(0,0,0,0.22)" onclick="openCompare()">
+      Сравнить (<span id="compare-count">0</span>)
+    </button>
+    <button type="button" class="mini-pill-btn" style="width:38px;height:38px" onclick="clearCompare()" aria-label="Сбросить">✕</button>
+  </div>
+
+  <nav class="bottom-nav" aria-label="Навигация">
+    <div class="bottom-grid">
+      <button type="button" class="nav-tab active" data-nav="store" onclick="switchTab('store')">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m2 7 4.41-4.41A2 2 0 0 1 7.83 2h8.34a2 2 0 0 1 1.42.59L22 7"/><path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8"/><path d="M15 22v-4a2 2 0 0 0-2-2h-2a2 2 0 0 0-2 2v4"/><path d="M2 7h20"/></svg>
+        <span>Витрина</span>
+      </button>
+      <button type="button" class="nav-tab" data-nav="tradein" onclick="switchTab('tradein')">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/><path d="M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16"/><path d="M8 16H3v5"/></svg>
+        <span>Trade-In</span>
+      </button>
+      <button type="button" class="nav-tab" data-nav="purchases" onclick="switchTab('purchases')">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m12 3-1.912 5.813a2 2 0 0 1-1.275 1.275L3 12l5.813 1.912a2 2 0 0 1 1.275 1.275L12 21l1.912-5.813a2 2 0 0 1 1.275-1.275L21 12l-5.813-1.912a2 2 0 0 1-1.275-1.275L12 3Z"/></svg>
+        <span>Покупки</span>
+      </button>
+      <button type="button" class="nav-tab" data-nav="cart" onclick="switchTab('cart')">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"/><path d="M3 6h18"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+        <span>Корзина</span>
+        <span id="mob-cart-badge" class="cart-badge" style="display:none">0</span>
+      </button>
+    </div>
+  </nav>
+
+  <div id="modal-backdrop" class="modal-backdrop" onclick="closeModal()">
+    <div id="modal-sheet" class="sheet" onclick="event.stopPropagation()"></div>
+  </div>
+
+  <div id="story-overlay" class="story-overlay">
+    <div id="story-frame" class="story-frame"></div>
+  </div>
+
+  <script>
+window.INITIAL_CATALOG = {"channel":{"username":"yustoreshop","title":"YuStore | Твой Магазин Техники Apple 💻","hours":"11:00 — 20:00 ежедневно","whatsapp":"+7 (936) 316-97-57"},"products":[{"id":"iphone-18-pro","slug":"iphone-18-pro","title":"iPhone 18 Pro","subtitle":"Чип A20 Pro · Камеры 48 Мп","category":"iphone","description":"Флагманский iPhone 18 Pro на новейшем чипе A20 Pro с обновлёнными камерами 48 Мп с переменной диафрагмой и усиленной автономностью. Новые, запечатанные устройства с гарантией 1 год.","priceFrom":109990,"oldPrice":119990,"images":["./images/iphone_pro_studio.jpg","./images/tg_1.jpg","./images/tg_2.jpg","./images/tg_3.jpg","./images/tg_4.jpg","./images/tg_5.jpg"],"colors":[{"name":"Desert Titanium","hex":"#BFA58A"},{"name":"Black Titanium","hex":"#1E1F22"},{"name":"Silver Titanium","hex":"#D6D8DC"}],"variants":[{"id":"iphone-18-pro-256gb","label":"256 GB","price":109990,"inStock":true},{"id":"iphone-18-pro-512gb","label":"512 GB","price":129990,"inStock":true}],"simOptions":["eSIM","1SIM + eSIM"],"specs":{"chip":"Apple A20 Pro (3 нм)","display":"6.3″ Super Retina XDR ProMotion 120 Гц","cameraOrAudio":"48 Мп Pro с переменной диафрагмой","battery":"До 31 ч воспроизведения видео","warranty":"1 год официальной гарантии"},"tradeInMaxDiscount":68000,"postUrl":"https://t.me/yustoreshop/354","updatedAt":"2026-10-21T19:46:49+00:00","featured":true,"isNewDrop":true},{"id":"iphone-18-pro-max","slug":"iphone-18-pro-max","title":"iPhone 18 Pro Max","subtitle":"Максимум экрана и батареи · A20 Pro","category":"iphone","description":"Старшая модель линейки 2026 года: огромный дисплей 6.9″, рекордная автономность и профессиональная тройная система камер 48 Мп. Снижение цен в канале YuStore.","priceFrom":129990,"oldPrice":141990,"images":["./images/tg_2.jpg","./images/tg_1.jpg","./images/iphone_pro_studio.jpg"],"colors":[{"name":"Natural Titanium","hex":"#9E9B94"},{"name":"Black Titanium","hex":"#1B1C20"},{"name":"Silver Titanium","hex":"#E1E3E6"}],"variants":[{"id":"iphone-18-pro-max-256gb","label":"256 GB","price":129990,"inStock":true},{"id":"iphone-18-pro-max-512gb","label":"512 GB","price":149990,"inStock":true}],"simOptions":["eSIM","1SIM + eSIM"],"specs":{"chip":"Apple A20 Pro","display":"6.9″ Super Retina XDR ProMotion 120 Гц","cameraOrAudio":"48 Мп + перископ 5× оптический зум","battery":"До 36 ч автономной работы","warranty":"1 год гарантии YuStore"},"tradeInMaxDiscount":74000,"postUrl":"https://t.me/yustoreshop/354","updatedAt":"2026-10-21T19:46:49+00:00","featured":true,"isNewDrop":true},{"id":"iphone-duo","slug":"iphone-duo","title":"iPhone Duo","subtitle":"Первый складной iPhone · 7.6″ титан","category":"iphone","description":"▫️◾️ iPhone Duo\nТолько новые устройства — в заводской упаковке, запечатанные и неактивированные, все цвета в наличии с гарантией 1 год!\n•iPhone Duo 256 от 200.000 \n•iPhone Duo 512 от 250.000 \n•iPhone Duo 1TB от 300.000\n•iPhone Duo 2TB от 350.000\nПишите нам — всё расскажем, покажем и поможем выбрать.","priceFrom":200000,"images":["./images/tg_6.jpg","./images/tg_7.jpg","./images/tg_1.jpg","./images/tg_2.jpg","./images/tg_3.jpg"],"colors":[{"name":"Obsidian Titanium","hex":"#17181B"},{"name":"Champagne Silver","hex":"#D8D4C9"}],"variants":[{"id":"iphone-duo-256gb","label":"256 GB","price":200000,"inStock":true},{"id":"iphone-duo-512gb","label":"512 GB","price":250000,"inStock":true}],"simOptions":["eSIM","Dual eSIM"],"specs":{"chip":"Apple A20 Pro + поддержка Apple Pencil","display":"7.6″ складной LTPO OLED + внешний 6.1″","cameraOrAudio":"Двойной 48 Мп Pro-блок камер","battery":"Двухсекционная батарея высокой ёмкости","warranty":"1 год гарантии · Заводская пломба"},"tradeInMaxDiscount":95000,"postUrl":"https://t.me/yustoreshop/355","updatedAt":"2026-10-24T15:21:19+00:00","featured":true,"isNewDrop":true},{"id":"macbook-neo","slug":"macbook-neo","title":"MacBook Neo","subtitle":"Ультратонкий ноутбук · Indigo / Blush / Silver","category":"mac","description":"🎓 1 сентября — время обновить ноутбук!\nВстречайте MacBook Neo — идеальный вариант для учебы, работы и повседневных задач 💻\nА главное — сейчас на него СУПЕРЦЕНА к 1 сентября! 🔥\nДоступен в трёх цветах:\n💙 Indigo \n🌸 Blush \n🤍 Silver","priceFrom":94990,"oldPrice":104990,"images":["./images/tg_8.jpg","./images/hero.jpg"],"colors":[{"name":"Indigo","hex":"#3B4C7A"},{"name":"Blush","hex":"#E6B8B7"},{"name":"Silver","hex":"#D9DCE0"}],"variants":[{"id":"mac-neo-256","label":"16 GB · 256 GB SSD","price":94990,"inStock":true},{"id":"mac-neo-512","label":"16 GB · 512 GB SSD","price":112990,"inStock":true},{"id":"mac-neo-1tb","label":"24 GB · 1 TB SSD","price":134990,"inStock":true}],"specs":{"chip":"Apple Silicon нового поколения","display":"13.6″ Liquid Retina P3","cameraOrAudio":"1080p FaceTime HD + 4 динамика","battery":"До 18 часов без подзарядки","warranty":"1 год гарантии YuStore"},"tradeInMaxDiscount":55000,"postUrl":"https://t.me/yustoreshop/341","updatedAt":"2026-08-24T09:42:55+00:00","featured":true},{"id":"ipad-pro-13-m5","slug":"ipad-pro-13-m5","title":"iPad Pro 13″ M5","subtitle":"OLED Tandem · Поддержка Magic Keyboard","category":"ipad","description":"#ВашиПокупки 🛍️\nСделали сегодня доставку 🚀\n2️⃣-х iPad Pro 13” M5 512gb Wi-Fi в цвете Silver 🤍 и Space Grey 🖤, также положили в комплект Magic Keyboard ⌨️ 👌\nРадуйте своих родных и близких перед Новым Годом 🎄вместе с YuStore! 🏪","priceFrom":124990,"images":["./images/tg_9.jpg","./images/tg_10.jpg","./images/tg_11.jpg","./images/tg_12.jpg","./images/tg_13.jpg"],"colors":[{"name":"Silver","hex":"#D8DBDF"},{"name":"Space Grey","hex":"#3D3F43"}],"variants":[{"id":"ipad-m5-256","label":"256 GB Wi-Fi","price":124990,"inStock":true},{"id":"ipad-m5-512","label":"512 GB Wi-Fi","price":144990,"inStock":true},{"id":"ipad-m5-1tb","label":"1 TB Cellular","price":179990,"inStock":true}],"specs":{"chip":"Apple M5 (10-Core CPU/GPU)","display":"13″ Ultra Retina XDR Tandem OLED","cameraOrAudio":"12 Мп + LiDAR · 4 студийных микрофона","battery":"Ультратонкий корпус 5.1 мм","warranty":"1 год гарантии YuStore"},"tradeInMaxDiscount":52000,"postUrl":"https://t.me/yustoreshop/358","updatedAt":"2026-11-23T16:39:29+00:00","isNewDrop":true},{"id":"apple-watch-series-12","slug":"apple-watch-series-12","title":"Apple Watch Series 12 & Ultra","subtitle":"46 мм Dark Bronze · Ultra 4 Titanium","category":"watch","description":"#ВашиПокупки 🛍\nСделали сегодня доставку 🚀\nApple Watch Series 12 46mm в цвете Dark Bronze 🥉 Olive Band 🫒, также по запросу клиента наклеили матовую защитную пленку на экран 💎\n📹 Смотрите распаковку на видео 📥","priceFrom":44990,"images":["./images/watch_bronze_studio.jpg","./images/tg_14.jpg","./images/tg_15.jpg","./images/tg_16.jpg","./images/tg_17.jpg","./images/tg_18.jpg"],"colors":[{"name":"Dark Bronze","hex":"#5D4C3E"},{"name":"Jet Black","hex":"#141518"},{"name":"Silver Titanium","hex":"#D2D5DA"}],"variants":[{"id":"aw12-42","label":"Series 12 · 42 мм","price":44990,"inStock":true},{"id":"aw12-46","label":"Series 12 · 46 мм","price":48990,"inStock":true},{"id":"aw12-ultra","label":"Ultra 4 · 49 мм","price":82990,"inStock":true}],"specs":{"chip":"Apple S12 SiP с Neural Engine","display":"LTPO3 OLED до 2500 нит","cameraOrAudio":"Readiness, ЭКГ и датчики здоровья","battery":"До 24–50 часов (Ultra 4)","warranty":"1 год гарантии YuStore"},"tradeInMaxDiscount":24000,"postUrl":"https://t.me/yustoreshop/357","updatedAt":"2026-11-16T12:52:32+00:00","isNewDrop":true},{"id":"apple-watch-ultra-black","slug":"apple-watch-ultra-black","title":"Apple Watch Ultra 2 Black","subtitle":"Титановый корпус · До 50 часов работы","category":"watch","description":"Apple Watch Ultra 2 в матовом чёрном титане. Сапфировое стекло, двухчастотный GPS, погружение до 40 м и рекордная автономность.","priceFrom":74990,"images":["./images/tg_14.jpg","./images/tg_15.jpg","./images/tg_16.jpg","./images/tg_17.jpg","./images/tg_18.jpg"],"colors":[{"name":"Black Titanium","hex":"#16171A"},{"name":"Natural Titanium","hex":"#A9A59D"}],"variants":[{"id":"awu2-milanese","label":"49 мм Trail / Ocean","price":74990,"inStock":true},{"id":"awu2-tit","label":"49 мм Milanese Titanium","price":84990,"inStock":true}],"specs":{"chip":"Apple S9 / S10 SiP","display":"49 мм Сапфир 3000 нит","cameraOrAudio":"Сирена 86 дБ · Глубиномер","battery":"До 36–72 ч в режиме экономии","warranty":"1 год гарантии YuStore"},"tradeInMaxDiscount":28000,"postUrl":"https://t.me/yustoreshop/97","updatedAt":"2026-12-09T16:00:19.370Z"},{"id":"airpods-5-wireless","slug":"airpods-5-wireless","title":"AirPods 5 & AirPods 4 ANC","subtitle":"Новый звук · Adaptive EQ & ANC","category":"audio","description":"#ВашиПокупки 🛍\nСделали сегодня доставку 🚀\nAirPods 5 wireless 🎧","priceFrom":17990,"images":["./images/tg_19.jpg","./images/tg_20.jpg","./images/airpods_studio.jpg"],"colors":[{"name":"White","hex":"#F3F3F1"}],"variants":[{"id":"ap4-std","label":"AirPods 4","price":14990,"inStock":true},{"id":"ap4-anc","label":"AirPods 4 ANC","price":17990,"inStock":true},{"id":"ap5-std","label":"AirPods 5 Wireless","price":22990,"inStock":true}],"specs":{"chip":"Apple H2 / H3 аудиочип","display":"Кейс USB-C + беспроводная зарядка","cameraOrAudio":"Активное шумоподавление + Adaptive EQ","battery":"До 30–32 часов с футляром","warranty":"1 год гарантии YuStore"},"tradeInMaxDiscount":8000,"postUrl":"https://t.me/yustoreshop/353","updatedAt":"2026-10-19T18:23:35+00:00"},{"id":"airpods-pro-3","slug":"airpods-pro-3","title":"AirPods Pro 3","subtitle":"Лучшее шумоподавление · Автоперевод речи","category":"audio","description":"AirPods Pro 3 получили ЛУЧШЕЕ в мире шумоподавление.\nВ свои наушники Apple завезли АВТОМАТИЧЕСКИЙ перевод — можно общаться с иностранцами напрямую.\nВ AirPods Pro 3 прокачали пыле/влагозащиту — с ними занятия спортом станут настоящим удовольствием.\nВсё меньше причин лениться.","priceFrom":25990,"images":["./images/tg_21.jpg","./images/tg_22.jpg","./images/tg_23.jpg","./images/tg_24.jpg","./images/airpods_studio.jpg"],"colors":[{"name":"Matte White","hex":"#F4F4F2"}],"variants":[{"id":"app3-usbc","label":"USB-C MagSafe","price":25990,"inStock":true}],"specs":{"chip":"Apple H3 Pro Audio","display":"Кейс с динамиком и поиском Локатор","cameraOrAudio":"Автоперевод речи + Pro ANC","battery":"До 30 ч прослушивания","warranty":"1 год гарантии YuStore"},"tradeInMaxDiscount":9000,"postUrl":"https://t.me/yustoreshop/245","updatedAt":"2025-09-10T09:53:30+00:00","isNewDrop":true},{"id":"airpods-max-2","slug":"airpods-max-2","title":"AirPods Max USB-C","subtitle":"Полноразмерный студийный звук · Новые цвета","category":"audio","description":"Полноразмерные наушники AirPods Max нового поколения с разъёмом USB-C, Lossless-аудио по кабелю и свежими оттенками корпуса.","priceFrom":54990,"images":["./images/airpods_studio.jpg"],"colors":[{"name":"Midnight","hex":"#1E2026"},{"name":"Starlight","hex":"#E4DFD4"},{"name":"Blue","hex":"#5D7B9B"},{"name":"Orange","hex":"#D88255"}],"variants":[{"id":"apm-usbc","label":"AirPods Max USB-C","price":54990,"inStock":true}],"specs":{"chip":"Два чипа Apple H1 / H2","display":"Алюминиевые чашки + Smart Case","cameraOrAudio":"Пространственное аудио + ANC","battery":"До 20 часов с шумоподавлением","warranty":"1 год гарантии YuStore"},"tradeInMaxDiscount":18000,"postUrl":"https://t.me/yustoreshop/103","updatedAt":"2026-12-09T16:00:19.370Z"},{"id":"iphone-17-pro-max","slug":"iphone-17-pro-max","title":"iPhone 17 Pro Max","subtitle":"Снижение цен в канале · Все объёмы","category":"iphone","description":"Проверенный бестселлер iPhone 17 Pro Max по сниженным ценам. Все цвета и объёмы памяти в наличии: от 256 GB до 2 TB. При покупке клеим защитное стекло и подбираем чехол Pitaka.","priceFrom":109990,"oldPrice":124990,"images":["./images/tg_25.jpg","./images/tg_26.jpg","./images/tg_27.jpg","./images/tg_28.jpg","./images/tg_29.jpg"],"colors":[{"name":"Cosmic Orange","hex":"#C66B3D"},{"name":"Deep Blue","hex":"#1F3A5F"},{"name":"Silver","hex":"#D4D6D9"}],"variants":[{"id":"iphone-17-pro-max-256gb","label":"256 GB","price":109990,"inStock":true},{"id":"iphone-17-pro-max-512gb","label":"512 GB","price":129990,"inStock":true}],"simOptions":["1SIM + eSIM","eSIM"],"specs":{"chip":"Apple A19 Pro","display":"6.9″ Super Retina XDR 120 Гц","cameraOrAudio":"48 Мп Pro Fusion Camera","battery":"До 33 ч видео","warranty":"1 год гарантии + Trade-In"},"tradeInMaxDiscount":62000,"postUrl":"https://t.me/yustoreshop/315","updatedAt":"2026-02-26T10:26:01+00:00"},{"id":"iphone-17-air","slug":"iphone-17-air","title":"iPhone 17 / 17 Air","subtitle":"Ультратонкий корпус 5.6 мм · Выгодный вход","category":"iphone","description":"Новый iPhone Air — СУПЕРТОНКИЙ. Смартфон получил толщину всего 5,6 мм.\niPhone Air получил 4 расцветки — белый, чёрный, светло-голубой и светло-золотой.\nЕщё завезли улучшенный дисплей.\nНовый процессор A19 Pro оказался САМЫМ МОЩНЫМ среди всех телефонов — он смог обойти даже Apple M4.\nВ iPhone Air завезли обновлённую камеру — снимки с ней получаются невероятными. \niPhone Air сможет держать зарядку ВЕСЬ день — Apple МОЩНО прокачали батарею в своём смартфоне.","priceFrom":69990,"images":["./images/tg_30.jpg","./images/tg_31.jpg","./images/tg_32.jpg","./images/tg_33.jpg","./images/tg_34.jpg"],"colors":[{"name":"Black","hex":"#1D1E22"},{"name":"Starlight","hex":"#EAE6DD"},{"name":"Sky Blue","hex":"#88AFC8"}],"variants":[{"id":"iphone-17-256gb","label":"17 · 256 GB","price":69990,"inStock":true},{"id":"iphone-17-512gb","label":"17 · 512 GB","price":79990,"inStock":true},{"id":"iphone-17-air-256gb","label":"17 Air · 256 GB","price":69990,"inStock":true},{"id":"iphone-17-air-512gb","label":"17 Air · 512 GB","price":84990,"inStock":true}],"simOptions":["eSIM","1SIM + eSIM"],"specs":{"chip":"Apple A19","display":"6.3″ / 6.6″ OLED 120 Гц","cameraOrAudio":"48 Мп Fusion + 4K Dolby Vision","battery":"Быстрая зарядка до 50% за 20 мин","warranty":"1 год гарантии YuStore"},"tradeInMaxDiscount":45000,"postUrl":"https://t.me/yustoreshop/315","updatedAt":"2026-02-26T10:26:01+00:00"},{"id":"iphone-16e","slug":"iphone-16e","title":"iPhone 16e","subtitle":"OLED 6.1″ · Чип A18 и камера 48 Мп","category":"iphone","description":"🔥Вышел новый iPhone 16e🔥\nВсего три года ожиданий и вот он — iPhone SE iPhone 16e\nДа, с одной камерой на 48 Мп\nДа, без Touch ID, но c Face ID\nДа, с 6,1-дюймовым OLED-экраном 60 Гц\nДа, с USB-C вместо Lightning\nДа, с чипом Apple A18 (но 4 ядра GPU)\nИ да, это первый iPhone с модемом Apple собственной разработки.\nВ продаже в 59 странах с 28 февраля, в США цена от 599 долларов (~55 000 рублей), от 128 ГБ памяти, цвета всего два.","priceFrom":54990,"images":["./images/tg_35.jpg","./images/iphone_pro_studio.jpg"],"colors":[{"name":"Black","hex":"#1C1D20"},{"name":"White","hex":"#F2F2EF"}],"variants":[{"id":"16e-128","label":"128 GB","price":54990,"inStock":true},{"id":"16e-256","label":"256 GB","price":63990,"inStock":true}],"simOptions":["eSIM","1SIM + eSIM"],"specs":{"chip":"Apple A18 + Apple C1 модем","display":"6.1″ OLED Super Retina","cameraOrAudio":"48 Мп Fusion + 2× оптическое качество","battery":"До 26 ч воспроизведения видео","warranty":"1 год гарантии YuStore"},"tradeInMaxDiscount":32000,"postUrl":"https://t.me/yustoreshop/175","updatedAt":"2025-02-20T12:13:21+00:00"},{"id":"ipad-air-m3-2025","slug":"ipad-air-m3-2025","title":"iPad Air M3 & iPad 11","subtitle":"Starlight / Pink · Apple Pencil Pro","category":"ipad","description":"#ВашиПокупки 🛍\nСделали сегодня доставку 🚀\n2️⃣х iPad Air 2025 Wi-FI M3 256GB в цвете Starlight 💫 \nТакже положили в комплект Apple Pencil Pro 🖊\nP.S. Напоминаю Вам мой совет, не откладывайте покупки на потом, до Нового Года 🎄осталось считанных 3️⃣ дня, если хотите успеть порадовать близких по выгодной цене, лучше позаботиться об этом заранее 🔜","priceFrom":39990,"images":["./images/tg_36.jpg","./images/tg_37.jpg","./images/hero.jpg"],"colors":[{"name":"Starlight","hex":"#E9E3D7"},{"name":"Pink","hex":"#EAAEC1"},{"name":"Space Grey","hex":"#4B4E54"}],"variants":[{"id":"ipad-11-128","label":"iPad 11 · 128 GB","price":39990,"inStock":true},{"id":"ipad-air-128","label":"Air M3 · 128 GB","price":56990,"inStock":true},{"id":"ipad-air-256","label":"Air M3 · 256 GB","price":64990,"inStock":true}],"specs":{"chip":"Apple M3 / A16","display":"11″ Liquid Retina True Tone","cameraOrAudio":"12 Мп Center Stage","battery":"До 10 часов веб-сёрфинга","warranty":"1 год гарантии YuStore"},"tradeInMaxDiscount":28000,"postUrl":"https://t.me/yustoreshop/298","updatedAt":"2025-12-28T19:38:04+00:00"},{"id":"dyson-airwrap-hs08","slug":"dyson-airwrap-hs08","title":"Dyson Airwrap HS08 / HS05","subtitle":"Complete Long · Amber Silk & Strawberry Bronze","category":"lifestyle","description":"#ВашиПокупки 🛍\nДрузья, всем добрый вечер 👋\nСделали сегодня доставку 🚀Фена-Стайлера Dyson Airwrap Complete Long HS08, Amber Silk 🎀","priceFrom":49990,"images":["./images/tg_38.jpg","./images/tg_39.jpg","./images/tg_40.jpg","./images/tg_41.jpg","./images/tg_42.jpg"],"colors":[{"name":"Amber Silk","hex":"#C68A6B"},{"name":"Strawberry Bronze","hex":"#B97878"},{"name":"Copper / Nickel","hex":"#B87333"}],"variants":[{"id":"dyson-hs05","label":"Airwrap HS05 Long","price":49990,"inStock":true},{"id":"dyson-hs08","label":"Airwrap HS08 Complete","price":51990,"inStock":true},{"id":"dyson-hs07","label":"Corrale Styler HS07","price":42990,"inStock":true}],"specs":{"chip":"Интеллектуальный контроль нагрева","display":"Эффект Коанда без перегрева","cameraOrAudio":"6 фирменных насадок в комплекте","battery":"Оригинал · Евровилка","warranty":"Проверка по серийному номеру"},"tradeInMaxDiscount":0,"postUrl":"https://t.me/yustoreshop/311","updatedAt":"2026-02-25T15:03:32+00:00"},{"id":"playstation-5","slug":"playstation-5","title":"PlayStation 5","subtitle":"Игровая консоль + кастомные DualSense","category":"lifestyle","description":"🎮 Хотите проводить вечера ярче и интереснее? Самое время купить PlayStation 5!\nПогружайтесь в мир невероятной графики, захватывающих сюжетов и настоящих эмоций прямо у себя дома. А самое приятное — мы предложим вам лучший ценник, который вы найдёте!\nА чтобы играть было ещё приятнее, у нас есть джойстики как в оригинальных расцветках, так и в стильных кастомных вариантах — на любой вкус и стиль.\nНе откладывайте удовольствие на потом — сделайте свои вечера по-настоящему игровыми уже сегодня.","priceFrom":54990,"images":["./images/tg_43.jpg","./images/hero.jpg"],"colors":[{"name":"Glacier White","hex":"#EFEFEF"},{"name":"Midnight Black","hex":"#1B1C1E"}],"variants":[{"id":"ps5-slim-digital","label":"PS5 Slim Digital 1 TB","price":54990,"inStock":true},{"id":"ps5-slim-disc","label":"PS5 Slim Disc 1 TB","price":59990,"inStock":true},{"id":"ps5-pro","label":"PS5 Pro 2 TB","price":82990,"inStock":true}],"specs":{"chip":"AMD Ryzen Zen 2 · RDNA 2 / Pro","display":"4K 120 Гц HDR · Ray Tracing","cameraOrAudio":"Tempest 3D AudioTech","battery":"DualSense с тактильной отдачей","warranty":"1 год гарантии YuStore"},"tradeInMaxDiscount":22000,"postUrl":"https://t.me/yustoreshop/307","updatedAt":"2026-02-16T17:02:15+00:00"},{"id":"pitaka-accessories","slug":"pitaka-accessories","title":"Чехлы PITAKA & Стекла","subtitle":"Арамидное волокно + MagSafe · Защита","category":"lifestyle","description":"Чехлы PITAKA для ваших iPhone 📱","priceFrom":5990,"images":["./images/tg_44.jpg","./images/tg_25.jpg","./images/iphone_pro_studio.jpg"],"colors":[{"name":"Black / Grey Twill","hex":"#26272B"},{"name":"Sunset","hex":"#B45D3A"},{"name":"Moonrise","hex":"#354A6A"}],"variants":[{"id":"pitaka-case","label":"Чехол PITAKA MagEZ","price":5990,"inStock":true},{"id":"pitaka-bundle","label":"PITAKA + Защитное стекло","price":6990,"inStock":true}],"specs":{"chip":"Арамидное волокно Aerospace-grade","display":"Толщина 0.95 мм · Вес 19 г","cameraOrAudio":"Усиленное кольцо MagSafe","battery":"Совместимость с беспроводной зарядкой","warranty":"100% оригинал PITAKA"},"tradeInMaxDiscount":0,"postUrl":"https://t.me/yustoreshop/188","updatedAt":"2025-03-03T14:21:06+00:00"},{"id":"insta-mini-evo","slug":"insta-mini-evo","title":"Instax Mini Evo & Звук","subtitle":"Ретро-камера печати · Микрофоны для съёмки","category":"lifestyle","description":"Любовь — в моменте, а моменты — в кадре 💖\nУспейте забрать камеру Insta Mini Evo и сохраните свой День святого Валентина не только в памяти, но и на снимках 📸\nИдеальный подарок для тех, кто хочет ловить чувства здесь и сейчас ✨🎁","priceFrom":21990,"images":["./images/tg_45.jpg","./images/tg_46.jpg","./images/hero.jpg"],"colors":[{"name":"Classic Black","hex":"#1E1F22"},{"name":"Brown","hex":"#6F4E37"}],"variants":[{"id":"instax-evo","label":"Камера Mini Evo","price":21990,"inStock":true},{"id":"instax-evo-pack","label":"Камера + картридж 20 шт","price":24990,"inStock":true},{"id":"creator-mic","label":"Беспроводной микрофон","price":14990,"inStock":true}],"specs":{"chip":"Цифровой сенсор + термопечать","display":"3.0″ ЖК-экран выбора кадров","cameraOrAudio":"100 комбинаций эффектов","battery":"USB-C · До 100 снимков","warranty":"1 год гарантии YuStore"},"tradeInMaxDiscount":0,"postUrl":"https://t.me/yustoreshop/304","updatedAt":"2026-02-13T12:26:24+00:00"}],"stories":[{"id":"story-18pro","title":"iPhone 18 Pro","caption":"Снижение цен в @yustoreshop: iPhone 18 Pro от 109 990 ₽, Pro Max от 129 990 ₽","image":"./images/tg_1.jpg","date":"2026-10-21T19:46:49+00:00","postUrl":"https://t.me/yustoreshop/354","linkedProductId":"iphone-18-pro","kind":"price"},{"id":"story-duo","title":"iPhone Duo","caption":"Первый складной iPhone 7.6″ в титане уже в наличии — от 200 000 ₽","image":"./images/tg_6.jpg","date":"2026-10-24T15:21:19+00:00","postUrl":"https://t.me/yustoreshop/355","linkedProductId":"iphone-duo","kind":"drop"},{"id":"story-ipad-m5","title":"iPad Pro M5","caption":"Доставка двух iPad Pro 13″ M5 512 GB с Magic Keyboard","image":"./images/tg_9.jpg","date":"2026-11-23T16:39:29+00:00","postUrl":"https://t.me/yustoreshop/358","linkedProductId":"ipad-pro-13-m5","kind":"purchase"},{"id":"story-macbook-neo","title":"MacBook Neo","caption":"Новые расцветки Indigo, Blush и Silver по специальной цене","image":"./images/tg_8.jpg","date":"2026-08-24T09:42:55+00:00","postUrl":"https://t.me/yustoreshop/341","linkedProductId":"macbook-neo","kind":"drop"},{"id":"story-airpods-pro3","title":"AirPods Pro 3","caption":"Лучшее шумоподавление и живой перевод речи в реальном времени","image":"./images/tg_21.jpg","date":"2025-09-10T09:53:30+00:00","postUrl":"https://t.me/yustoreshop/245","linkedProductId":"airpods-pro-3","kind":"drop"},{"id":"story-watch-ultra","title":"Watch Series 12","caption":"Линейка Apple Watch Series 12 и титановые Ultra — защита здоровья 24/7","image":"./images/tg_14.jpg","date":"2025-09-10T09:54:19+00:00","postUrl":"https://t.me/yustoreshop/249","linkedProductId":"apple-watch-series-12","kind":"event"},{"id":"story-pitaka","title":"Чехлы PITAKA","caption":"Оранжевый 17 Pro Max + арамидный чехол или кожа — стильный комплект","image":"./images/tg_44.jpg","date":"2025-03-03T14:21:06+00:00","postUrl":"https://t.me/yustoreshop/188","linkedProductId":"pitaka-accessories","kind":"drop"},{"id":"story-dyson","title":"Dyson HS08","caption":"Dyson Airwrap Complete Long Amber Silk — доставка в день заказа","image":"./images/tg_38.jpg","date":"2026-02-25T15:03:32+00:00","postUrl":"https://t.me/yustoreshop/311","linkedProductId":"dyson-airwrap-hs08","kind":"purchase"},{"id":"story-ps5","title":"PlayStation 5","caption":"PS5 с оригинальными и кастомными геймпадами DualSense в наличии","image":"./images/tg_43.jpg","date":"2026-02-16T17:02:15+00:00","postUrl":"https://t.me/yustoreshop/307","linkedProductId":"playstation-5","kind":"drop"}],"purchases":[{"id":"yustoreshop/358","title":"Сделали сегодня доставку 🚀","text":"2️⃣-х iPad Pro 13” M5 512gb Wi-Fi в цвете Silver 🤍 и Space Grey 🖤, также положили в комплект Magic Keyboard ⌨️ 👌 Радуйте своих родных и близких перед Новым Годом 🎄вместе с YuStore! 🏪","images":["./images/tg_9.jpg"],"date":"2026-11-23T16:39:29+00:00","postUrl":"https://t.me/yustoreshop/358","tag":"Покупка"},{"id":"yustoreshop/357","title":"Сделали сегодня доставку 🚀","text":"Apple Watch Series 12 46mm в цвете Dark Bronze 🥉 Olive Band 🫒, также по запросу клиента наклеили матовую защитную пленку на экран 💎 📹 Смотрите распаковку на видео 📥","images":["./images/tg_47.jpg"],"date":"2026-11-16T12:52:32+00:00","postUrl":"https://t.me/yustoreshop/357","tag":"Покупка"},{"id":"yustoreshop/353","title":"Сделали сегодня доставку 🚀","text":"AirPods 5 wireless 🎧","images":["./images/tg_19.jpg"],"date":"2026-10-19T18:23:35+00:00","postUrl":"https://t.me/yustoreshop/353","tag":"Покупка"},{"id":"yustoreshop/340","title":"Сделали сегодня доставку 🚀","text":"iPhone 17 Air 512GB eSIM в цвете Black, также по запросу клиента наклеили защитное стекло и в комплект положили защитный чехол Pitaka 📱 📹 Смотрите распаковку на видео 📥","images":["./images/tg_48.jpg"],"date":"2026-08-12T14:53:06+00:00","postUrl":"https://t.me/yustoreshop/340","tag":"Покупка"},{"id":"yustoreshop/339","title":"Друзья, всех приветствую 👋","text":"Продолжаем Вас радовать 🥰","images":["./images/tg_49.jpg"],"date":"2026-08-09T12:07:50+00:00","postUrl":"https://t.me/yustoreshop/339","tag":"Покупка"},{"id":"yustoreshop/337","title":"💥 Друзья, всех приветствую, не забываем, что у нас есть","text":"По запросу найдем любую технику различных брендов 👨‍💻 Сделали сегодня доставку 🚀 📱Samsung A57 5G 8/256gb в цвете Navy 💙","images":["./images/tg_50.jpg","./images/tg_51.jpg"],"date":"2026-08-06T18:19:55+00:00","postUrl":"https://t.me/yustoreshop/337","tag":"Покупка"},{"id":"yustoreshop/333","title":"Друзья, добрый вечер! 👋","text":"Приняли сразу два iPhone 16 Pro Max наших постоянных клиентов по системе Trade-In в нашем магазине, взамен на два iPhone 17 Pro Max в цвете Silver 🩶 & Blue 💙 Напоминаем:  • Система Trade-in — выкупаем Ваш старый телефон и даем скидку на покупку нового • Бесплатно — перенос данных • Самовывоз / Доставка по Москве и России  ✅Также установили приложения, которых нет в AppStore: Сбербанк,Тинькофф, Альфа, Premier и прочие…","images":["./images/tg_52.jpg","./images/tg_53.jpg"],"date":"2026-07-12T16:47:47+00:00","postUrl":"https://t.me/yustoreshop/333","tag":"Покупка"},{"id":"yustoreshop/332","title":"Сделали сегодня доставку 🚀","text":"iPhone 17 Pro Max 512GB 1SIM в цвете Blue 💙, также по запросу клиента наклеили защитное стекло и в комплект положили защитный чехол 📱 📹 Смотрите распаковку на видео 📥","images":["./images/tg_54.jpg"],"date":"2026-06-30T18:16:20+00:00","postUrl":"https://t.me/yustoreshop/332","tag":"Покупка"},{"id":"yustoreshop/328","title":"Друзья, добрый вечер 🌙","text":"Продолжаем Вас радовать 🥰","images":["./images/tg_55.jpg","./images/tg_56.jpg"],"date":"2026-06-01T16:04:46+00:00","postUrl":"https://t.me/yustoreshop/328","tag":"Покупка"},{"id":"yustoreshop/325","title":"Сделали сегодня доставку 🚀","text":"iPhone 17 Pro Max 256GB 1SIM в цвете Silver 🩶, также по запросу клиента наклеили защитное стекло и в комплект положили защитный чехол 📱 📹 Смотрите распаковку на видео 📥","images":["./images/tg_57.jpg","./images/tg_58.jpg"],"date":"2026-05-05T16:42:23+00:00","postUrl":"https://t.me/yustoreshop/325","tag":"Покупка"},{"id":"yustoreshop/323","title":"Сделали сегодня доставку 🚀","text":"Apple TV 4K 64gb 📺 и сразу получили приятный отзыв ❤️","images":["./images/tg_59.jpg","./images/tg_60.jpg"],"date":"2026-04-10T13:55:39+00:00","postUrl":"https://t.me/yustoreshop/323","tag":"Покупка"},{"id":"yustoreshop/322","title":"На доставке сегодня iPhone 17 256gb eSIM📱в цвете Black ","text":"На доставке сегодня iPhone 17 256gb eSIM📱в цвете Black 🖤","images":["./images/tg_61.jpg"],"date":"2026-03-25T13:00:17+00:00","postUrl":"https://t.me/yustoreshop/322","tag":"Покупка"},{"id":"yustoreshop/318","title":"Распаковка 🎁 IPad Pro 13’ 256gb WiFi + Cellular + Apple","text":"Распаковка 🎁 IPad Pro 13’ 256gb WiFi + Cellular + Apple Pencil Pro нашей дорогой клиенткой! ☺️","images":["./images/tg_10.jpg","./images/tg_11.jpg","./images/tg_12.jpg"],"date":"2026-03-24T10:17:06+00:00","postUrl":"https://t.me/yustoreshop/318","tag":"Покупка"},{"id":"yustoreshop/311","title":"Друзья, всем добрый вечер 👋","text":"Сделали сегодня доставку 🚀Фена-Стайлера Dyson Airwrap Complete Long HS08, Amber Silk 🎀","images":["./images/tg_38.jpg","./images/tg_39.jpg","./images/tg_40.jpg"],"date":"2026-02-25T15:03:32+00:00","postUrl":"https://t.me/yustoreshop/311","tag":"Покупка"},{"id":"yustoreshop/310","title":"Сделали сегодня доставку 🚀","text":"2-x Apple AirPods 4 ANC и без ANC 🎧","images":["./images/tg_62.jpg"],"date":"2026-02-23T18:44:16+00:00","postUrl":"https://t.me/yustoreshop/310","tag":"Покупка"},{"id":"yustoreshop/308","title":"Друзья, добрый вечер и с праздником всех причастных 🙋‍♂","text":"Продолжаем Вас радовать 🥰","images":["./images/tg_63.jpg","./images/tg_64.jpg"],"date":"2026-02-23T18:39:30+00:00","postUrl":"https://t.me/yustoreshop/308","tag":"Отзыв"},{"id":"yustoreshop/303","title":"Друзья, добрый вечер 🌙","text":"Продолжаем Вас радовать 🥰","images":["./images/tg_65.jpg"],"date":"2026-02-08T19:19:38+00:00","postUrl":"https://t.me/yustoreshop/303","tag":"Отзыв"},{"id":"yustoreshop/302","title":"Сделали сегодня доставку 🚀","text":"2-x Apple Watch Series 11 42mm JetBlack⌚️","images":["./images/tg_66.jpg"],"date":"2026-01-14T13:44:54+00:00","postUrl":"https://t.me/yustoreshop/302","tag":"Покупка"},{"id":"yustoreshop/298","title":"Сделали сегодня доставку 🚀","text":"2️⃣х iPad Air 2025 Wi-FI M3 256GB в цвете Starlight 💫  Также положили в комплект Apple Pencil Pro 🖊 P.S. Напоминаю Вам мой совет, не откладывайте покупки на потом, до Нового Года 🎄осталось считанных 3️⃣ дня, если хотите успеть порадовать близких по выгодной цене, лучше позаботиться об этом заранее 🔜","images":["./images/tg_36.jpg"],"date":"2025-12-28T19:38:04+00:00","postUrl":"https://t.me/yustoreshop/298","tag":"Покупка"},{"id":"yustoreshop/297","title":"Сделали сегодня доставку 🚀","text":"iPad 11 2025 128 Wi-Fi в розовом цвете 🎀, также положили в комплект Apple Pencil 🖊, чехол и защитное стекло 🪟 Радуйте своих родных и близких перед Новым Годом 🎄 вместе с YuStore! 🏪","images":["./images/tg_37.jpg"],"date":"2025-12-24T17:52:01+00:00","postUrl":"https://t.me/yustoreshop/297","tag":"Покупка"},{"id":"yustoreshop/296","title":"Сделали сегодня доставку 🚀","text":"iPhone 17 Pro Max 512GB eSIM в цвете Deep Blue 💙, клиент попросил распаковать и наклеить защитное стекло, а также положить чехол в комплект 📱 📹 Смотрите распаковку на видео 📥","images":["./images/tg_67.jpg"],"date":"2025-12-03T15:43:07+00:00","postUrl":"https://t.me/yustoreshop/296","tag":"Покупка"},{"id":"yustoreshop/295","title":"Друзья, добрый день ☀️","text":"Продолжаем Вас радовать 🥰","images":["./images/tg_68.jpg"],"date":"2025-11-27T10:17:59+00:00","postUrl":"https://t.me/yustoreshop/295","tag":"Отзыв"},{"id":"yustoreshop/291","title":"Распаковка iPhone 16 256GB в цвете Ultramarine 💙 отправ","text":"Наклеили защитное стекло и положили защитный чехол в подарок 🎁","images":["./images/tg_69.jpg"],"date":"2025-11-17T16:59:00+00:00","postUrl":"https://t.me/yustoreshop/291","tag":"Покупка"},{"id":"yustoreshop/290","title":"Сделали сегодня доставку 🚀","text":"iPad Air 2024 Wi-FI+Cellular M2 128GB в цвете BLUE 💙, клиент попросил распаковать и наклеить защитное стекло, а также положить чехол в комплект 📱 📹 Смотрите распаковку на видео 📥","images":["./images/tg_70.jpg"],"date":"2025-10-27T11:20:19+00:00","postUrl":"https://t.me/yustoreshop/290","tag":"Покупка"}]};
+
+function esc(s) {
+  return String(s || "")
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;")
+    .replace(/'/g, "&#39;");
+}
+
+function fmtPrice(n) {
+  return Number(n || 0).toLocaleString("ru-RU") + " ₽";
+}
+
+function loadJson(k, f) {
+  try {
+    const r = localStorage.getItem(k);
+    return r ? JSON.parse(r) : f;
+  } catch (e) {
+    return f;
+  }
+}
+
+function saveJson(k, v) {
+  try {
+    localStorage.setItem(k, JSON.stringify(v));
+  } catch (e) {}
+}
+
+const tg = window.Telegram && window.Telegram.WebApp;
+try {
+  tg && tg.ready && tg.ready();
+  tg && tg.expand && tg.expand();
+} catch (e) {}
+
+function syncTheme() {
+  const dark = tg && tg.colorScheme
+    ? tg.colorScheme === "dark"
+    : (window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches);
+  document.documentElement.classList.toggle("dark", !!dark);
+  const bg = dark ? "#09090b" : "#f6f5f1";
+  try {
+    tg && tg.setHeaderColor && tg.setHeaderColor(bg);
+    tg && tg.setBackgroundColor && tg.setBackgroundColor(bg);
+  } catch (e) {}
+}
+syncTheme();
+try {
+  window.matchMedia("(prefers-color-scheme: dark)").addEventListener("change", syncTheme);
+  tg && tg.onEvent && tg.onEvent("themeChanged", syncTheme);
+} catch (e) {}
+
+function haptic(t) {
+  try {
+    if (!tg || !tg.HapticFeedback) return;
+    if (t === "success") tg.HapticFeedback.notificationOccurred("success");
+    else if (t === "light") tg.HapticFeedback.impactOccurred("light");
+    else tg.HapticFeedback.selectionChanged();
+  } catch (e) {}
+}
+
+const state = {
+  catalog: loadJson("yustore_static_cat_v5", window.INITIAL_CATALOG),
+  tab: "store",
+  cat: "all",
+  sort: "featured",
+  searchOpen: false,
+  search: "",
+  onlyFav: false,
+  favs: loadJson("yustore_favorites_v1", []),
+  compare: [],
+  seenStories: loadJson("yustore_seen_stories_v1", []),
+  cart: loadJson("yustore_cart_v1", []),
+  tradeIn: loadJson("yustore_tradein_v1", null),
+  activeProductId: null,
+  pdpVariant: 0,
+  pdpColor: 0,
+  pdpSim: 0,
+  pdpPhoto: 0,
+  storyIdx: null,
+  storyTimer: null,
+  tiDev: 2,
+  tiSto: 0,
+  tiCond: "ideal",
+  tiBat: "high",
+  delivery: "Курьер по Москве",
+  addGlass: false,
+  addCase: false,
+  orderConfirm: null
+};
+
+const TRADE_IN_LIST = [
+  { name: "iPhone 17 Pro Max", base: 86000, storages: ["256 GB", "512 GB", "1 TB"] },
+  { name: "iPhone 17 Pro", base: 74000, storages: ["256 GB", "512 GB", "1 TB"] },
+  { name: "iPhone 16 Pro Max", base: 64000, storages: ["256 GB", "512 GB", "1 TB"] },
+  { name: "iPhone 16 Pro", base: 54000, storages: ["128 GB", "256 GB", "512 GB"] },
+  { name: "iPhone 15 Pro Max", base: 49000, storages: ["256 GB", "512 GB", "1 TB"] },
+  { name: "iPhone 15 Pro", base: 42000, storages: ["128 GB", "256 GB", "512 GB"] },
+  { name: "MacBook Pro / Air M3", base: 62000, storages: ["256 GB", "512 GB", "1 TB"] },
+  { name: "iPad Pro M4", base: 48000, storages: ["256 GB", "512 GB", "1 TB"] }
+];
+
+const CATEGORIES = [
+  { id: "all", label: "Всё" },
+  { id: "iphone", label: "iPhone" },
+  { id: "mac", label: "Mac" },
+  { id: "ipad", label: "iPad" },
+  { id: "watch", label: "Watch" },
+  { id: "audio", label: "AirPods" },
+  { id: "lifestyle", label: "Dyson & PS5" }
+];
+
+// Automatic background sync with @yustoreshop (updates prices AND automatically adds new posts/products/reviews/photos)
+const BASELINE_MAX_POST_ID = 358;
+
+function decodeHtmlEntitiesClient(str) {
+  return String(str || "")
+    .replace(/&#33;/g, "!")
+    .replace(/&#39;|&apos;/g, "'")
+    .replace(/&#036;/g, "$")
+    .replace(/&quot;/g, '"')
+    .replace(/&amp;/g, "&")
+    .replace(/&lt;/g, "<")
+    .replace(/&gt;/g, ">")
+    .replace(/&nbsp;/g, " ");
+}
+
+function cleanPostCopyClient(text, fallback) {
+  const cleaned = String(text || "")
+    .split("\n")
+    .filter(line => {
+      const l = line.trim().toLowerCase();
+      if (!l) return false;
+      if (l.startsWith("контактная информация") || l.startsWith("для оформления заказа")) return false;
+      if (l.includes("@yustoremanager") || l.includes("what’s app") || l.includes("whatsapp")) return false;
+      if (l.startsWith("с 11:00") || l.startsWith("спасибо") || l.startsWith("———")) return false;
+      if (l.includes("yustore") && l.length < 25) return false;
+      return true;
+    })
+    .join("\n")
+    .trim();
+  return cleaned.length > 15 ? cleaned : fallback;
+}
+
+function parseTelegramChannelHtml(htmlText) {
+  const chunks = htmlText.split("tgme_widget_message_wrap").slice(1);
+  const posts = [];
+  for (const chunk of chunks) {
+    const pm = chunk.match(/data-post="([^"]+)"/);
+    if (!pm) continue;
+    const postId = pm[1];
+    const id = Number(postId.split("/").pop() || 0);
+    if (!id) continue;
+    const dm = chunk.match(/datetime="([^"]+)"/);
+    const tm = chunk.match(/<div class="tgme_widget_message_text[^"]*"[^>]*>([\s\S]*?)<\/div>/);
+    const rawText = tm
+      ? decodeHtmlEntitiesClient(tm[1].replace(/<br\s*\/?>/gi, "\n").replace(/<\/p>/gi, "\n").replace(/<[^>]+>/g, ""))
+          .replace(/\r\n/g, "\n")
+          .replace(/\n{3,}/g, "\n\n")
+          .trim()
+      : "";
+    const photos = [];
+    const seenPh = new Set();
+    const phRx = /(?:tgme_widget_message_photo_wrap|tgme_widget_message_video_thumb)[^>]*style="[^"]*background-image:url\((?:&apos;|'|")?(https:\/\/[^'")&]+)(?:&apos;|'|")?\)/g;
+    let phm;
+    while ((phm = phRx.exec(chunk)) !== null) {
+      const u = decodeHtmlEntitiesClient(phm[1]);
+      if (u && !seenPh.has(u)) {
+        seenPh.add(u);
+        photos.push(u);
+      }
+    }
+    posts.push({
+      id,
+      postId,
+      date: dm ? dm[1] : new Date().toISOString(),
+      text: rawText,
+      photos,
+      postUrl: "https://t.me/" + postId
+    });
+  }
+  return posts.sort((a, b) => b.id - a.id);
+}
+
+function applyParsedPostsToCatalog(posts) {
+  if (!posts || !posts.length) return false;
+  let changed = false;
+
+  const knownProductUrls = new Set(state.catalog.products.map(p => p.postUrl).filter(Boolean));
+  const knownPurchaseUrls = new Set(state.catalog.purchases.map(p => p.postUrl).filter(Boolean));
+  const knownProductIds = new Set(state.catalog.products.map(p => p.id));
+
+  // 1. Update prices of matching existing products from newest posts
+  const priceRx = /[•\-*]?\s*(iPhone\s+\d{2}(?:\s*(?:Pro\s*Max|Pro|Air|Plus|e))?|iPhone\s+Duo|MacBook\s+[A-Za-z0-9\s"]+|iPad\s+[A-Za-z0-9\s”"]+?)\s+(\d{2,4}\s*(?:gb|tb|гб|тб)?)\s*(?:[-–—]?\s*(?:от)?)\s*([\d\s.,]{5,12})/gi;
+  const appliedPriceModels = new Set();
+  for (const post of posts) {
+    if (!post.text) continue;
+    priceRx.lastIndex = 0;
+    let m;
+    while ((m = priceRx.exec(post.text)) !== null) {
+      const modelKey = m[1].toLowerCase().replace(/\s+/g, " ").trim();
+      const sto = m[2].toUpperCase().replace(/\s+/g, "").replace(/(GB|TB)$/, " $1").replace(/(ГБ|ТБ)$/, m2 => (m2 === "ТБ" ? " TB" : " GB"));
+      const price = Number(m[3].replace(/[^\d]/g, ""));
+      if (!price || price < 5000) continue;
+      const vKey = modelKey + "|" + sto;
+      if (appliedPriceModels.has(vKey)) continue;
+      const prod = state.catalog.products.find(p => p.title.toLowerCase() === modelKey);
+      if (prod) {
+        appliedPriceModels.add(vKey);
+        const v = prod.variants.find(x => x.label.toUpperCase().includes(sto.trim()));
+        if (v && v.price !== price) {
+          v.price = price;
+          prod.priceFrom = Math.min(...prod.variants.map(x => x.price));
+          changed = true;
+        }
+      }
+    }
+  }
+
+  // 2. Automatically add NEW posts (#ВашиПокупки / #ВашиОтзывы AND new product drops)
+  const newPurchases = [];
+  const newProducts = [];
+  const newStories = [];
+
+  for (const post of posts) {
+    if (post.id <= BASELINE_MAX_POST_ID) continue;
+    if (!post.photos.length) continue;
+
+    const low = post.text.toLowerCase();
+    const isPurchase = low.includes("#вашипокупки") || low.includes("#вашиотзывы");
+
+    if (isPurchase) {
+      if (knownPurchaseUrls.has(post.postUrl)) continue;
+      const lines = post.text.split("\n").map(s => s.trim()).filter(Boolean);
+      const titleLine = lines.find(l => !l.startsWith("#") && l.length > 3) || "Покупка клиента YuStore";
+      newPurchases.push({
+        id: "tg-purchase-" + post.id,
+        title: titleLine.slice(0, 44),
+        text: cleanPostCopyClient(post.text, titleLine).slice(0, 180),
+        tag: low.includes("#вашиотзывы") ? "#ВашиОтзывы" : "#ВашиПокупки",
+        images: post.photos.slice(0, 5),
+        postUrl: post.postUrl,
+        date: post.date
+      });
+      knownPurchaseUrls.add(post.postUrl);
+      continue;
+    }
+
+    if (knownProductUrls.has(post.postUrl) || knownProductIds.has("post-" + post.id)) continue;
+    if (low.includes("дипломыч") || low.includes("сбербанк") || low.includes("график работы")) continue;
+
+    // Detect prices inside the new post
+    const varRx = /(\d{2,4}\s*(?:gb|tb|гб|тб))\s*[-–—:]\s*(?:от\s*)?([\d\s.,]{5,12})/gi;
+    const variants = [];
+    let vm;
+    while ((vm = varRx.exec(post.text)) !== null) {
+      const label = vm[1].toUpperCase().replace(/\s+/g, "").replace(/(GB|TB)$/, " $1");
+      const pr = Number(vm[2].replace(/[^\d]/g, ""));
+      if (pr >= 3000 && !variants.some(v => v.label === label)) {
+        variants.push({ id: "post-" + post.id + "-" + label.replace(/\s+/g, "").toLowerCase(), label, price: pr, inStock: true });
+      }
+    }
+    const singlePriceMatch = post.text.match(/(?:от\s*|цена[:\s]*)?(\d{2,3}[\s.]\d{3})\s*(?:₽|руб|р\b)/i);
+    const fallbackPrice = singlePriceMatch ? Number(singlePriceMatch[1].replace(/[^\d]/g, "")) : 0;
+    if (!variants.length && fallbackPrice >= 3000) {
+      variants.push({ id: "post-" + post.id + "-base", label: "В наличии", price: fallbackPrice, inStock: true });
+    }
+    if (!variants.length) continue;
+
+    variants.sort((a, b) => a.price - b.price);
+    const firstLine = (post.text.split("\n").find(l => l.trim().length > 2) || "Новинка YuStore")
+      .replace(/[#*•]/g, "")
+      .trim()
+      .slice(0, 46);
+
+    let category = "lifestyle";
+    if (low.includes("iphone")) category = "iphone";
+    else if (low.includes("macbook") || low.includes("imac") || low.includes("mac ")) category = "mac";
+    else if (low.includes("ipad")) category = "ipad";
+    else if (low.includes("watch")) category = "watch";
+    else if (low.includes("airpods") || low.includes("marshall") || low.includes("jbl")) category = "audio";
+
+    const slug = "post-" + post.id;
+    newProducts.push({
+      id: slug,
+      slug,
+      title: firstLine,
+      subtitle: "Новое поступление в @yustoreshop",
+      category,
+      description: cleanPostCopyClient(post.text, firstLine),
+      priceFrom: variants[0].price,
+      oldPrice: variants[0].price + 7000,
+      images: post.photos.slice(0, 8),
+      colors: [{ name: "Оригинал", hex: "#27272A" }],
+      variants,
+      simOptions: category === "iphone" ? ["eSIM", "1SIM + eSIM"] : [],
+      specs: {
+        chip: "Оригинал · Заводская пломба",
+        display: "Официальная поставка",
+        cameraOrAudio: "Полная проверка перед оплатой",
+        battery: "100% ёмкость АКБ",
+        warranty: "1 год гарантии YuStore"
+      },
+      tradeInMaxDiscount: Math.round(variants[0].price * 0.4),
+      postUrl: post.postUrl,
+      updatedAt: post.date,
+      featured: true,
+      isNewDrop: true
+    });
+
+    if (!state.catalog.stories.some(s => s.postUrl === post.postUrl)) {
+      newStories.push({
+        id: "story-" + slug,
+        title: firstLine.slice(0, 14),
+        caption: firstLine + " — от " + fmtPrice(variants[0].price) + " уже в наличии в @yustoreshop",
+        image: post.photos[0],
+        postUrl: post.postUrl,
+        linkedProductId: slug,
+        date: post.date
+      });
+    }
+    knownProductUrls.add(post.postUrl);
+  }
+
+  if (newProducts.length) {
+    state.catalog.products = [...newProducts, ...state.catalog.products];
+    changed = true;
+  }
+  if (newStories.length) {
+    state.catalog.stories = [...newStories, ...state.catalog.stories].slice(0, 14);
+    changed = true;
+  }
+  if (newPurchases.length) {
+    state.catalog.purchases = [...newPurchases, ...state.catalog.purchases];
+    changed = true;
+  }
+
+  return changed;
+}
+
+let isSyncingChannel = false;
+async function syncChannelInBackground() {
+  if (isSyncingChannel) return;
+  isSyncingChannel = true;
+  try {
+    // Prefer direct backend API if hosted alongside Node server; falls through on static GitHub Pages
+    try {
+      const apiRes = await fetch("/api/catalog", { signal: AbortSignal.timeout(2500) });
+      if (apiRes.ok) {
+        const apiData = await apiRes.json();
+        if (apiData && Array.isArray(apiData.products) && apiData.products.length) {
+          let apiChanged = false;
+          for (const p of apiData.products) {
+            const ex = state.catalog.products.find(x => x.id === p.id);
+            if (!ex) {
+              state.catalog.products.unshift(p);
+              apiChanged = true;
+            } else if (ex.priceFrom !== p.priceFrom && Array.isArray(p.variants)) {
+              ex.variants = p.variants;
+              ex.priceFrom = p.priceFrom;
+              apiChanged = true;
+            }
+          }
+          for (const pur of (apiData.purchases || [])) {
+            if (!state.catalog.purchases.some(ex => ex.postUrl === pur.postUrl)) {
+              state.catalog.purchases.unshift(pur);
+              apiChanged = true;
+            }
+          }
+          if (apiChanged) {
+            saveJson("yustore_static_cat_v5", state.catalog);
+            if (!state.activeProductId && state.storyIdx === null) render();
+          }
+          return;
+        }
+      }
+    } catch (e) {}
+
+    // Direct static HTML sync from Telegram channel @yustoreshop via CORS relays
+    const target = "https://t.me/s/yustoreshop";
+    const relays = [
+      "https://api.allorigins.win/raw?url=" + encodeURIComponent(target),
+      "https://corsproxy.io/?" + encodeURIComponent(target),
+      "https://api.codetabs.com/v1/proxy?quest=" + encodeURIComponent(target)
+    ];
+    for (const url of relays) {
+      try {
+        const r = await fetch(url, { signal: AbortSignal.timeout(7000) });
+        if (!r.ok) continue;
+        const htmlText = await r.text();
+        if (!htmlText.includes("tgme_widget_message_wrap")) continue;
+        const posts = parseTelegramChannelHtml(htmlText);
+        if (applyParsedPostsToCatalog(posts)) {
+          saveJson("yustore_static_cat_v5", state.catalog);
+          if (!state.activeProductId && state.storyIdx === null) render();
+        }
+        break;
+      } catch (e) {}
+    }
+  } finally {
+    isSyncingChannel = false;
+  }
+}
+setTimeout(syncChannelInBackground, 1500);
+setInterval(syncChannelInBackground, 45000);
+
+function switchTab(t) {
+  haptic("sel");
+  state.tab = t;
+  state.orderConfirm = null;
+  window.scrollTo({ top: 0, behavior: "smooth" });
+  render();
+}
+
+function toggleSearch() {
+  haptic("sel");
+  if (state.tab !== "store") state.tab = "store";
+  state.searchOpen = !state.searchOpen;
+  render();
+}
+
+function toggleFavFilter() {
+  haptic("sel");
+  if (state.tab !== "store") state.tab = "store";
+  state.onlyFav = !state.onlyFav;
+  render();
+}
+
+function toggleFav(id, e) {
+  e && e.stopPropagation();
+  haptic("sel");
+  state.favs = state.favs.includes(id) ? state.favs.filter(x => x !== id) : [...state.favs, id];
+  saveJson("yustore_favorites_v1", state.favs);
+  render();
+}
+
+function toggleCompare(id, e) {
+  e && e.stopPropagation();
+  haptic("sel");
+  if (state.compare.includes(id)) state.compare = state.compare.filter(x => x !== id);
+  else if (state.compare.length >= 2) state.compare = [state.compare[1], id];
+  else state.compare = [...state.compare, id];
+  render();
+}
+
+function clearCompare() {
+  state.compare = [];
+  render();
+}
+
+function openProduct(id) {
+  haptic("light");
+  state.activeProductId = id;
+  state.pdpVariant = 0;
+  state.pdpColor = 0;
+  state.pdpSim = 0;
+  state.pdpPhoto = 0;
+  renderProductModal();
+}
+
+function closeModal() {
+  document.getElementById("modal-backdrop").classList.remove("open");
+  state.activeProductId = null;
+  syncBackButton();
+}
+
+function renderProductModal() {
+  const p = state.catalog.products.find(x => x.id === state.activeProductId);
+  if (!p) return;
+  const v = p.variants[state.pdpVariant] || p.variants[0];
+  const c = p.colors[state.pdpColor] || p.colors[0];
+  const tiMax = state.tradeIn
+    ? Math.min(state.tradeIn.estimatedValue, p.tradeInMaxDiscount || state.tradeIn.estimatedValue)
+    : p.tradeInMaxDiscount;
+  const withTi = Math.max(0, v.price - tiMax);
+
+  document.getElementById("modal-sheet").innerHTML = `
+    <div class="sheet-head">
+      <div>
+        <div style="font-size:11px;color:var(--muted)">YuStore · Оригинал</div>
+        <div style="font-size:16px;font-weight:700">${esc(p.title)}</div>
+      </div>
+      <button type="button" class="icon-btn" onclick="closeModal()">✕</button>
+    </div>
+    <div class="sheet-body">
+      <div class="gallery-main">
+        <img src="${esc(p.images[state.pdpPhoto] || p.images[0])}" alt="${esc(p.title)}" />
+      </div>
+      ${p.images.length > 1 ? `
+        <div class="thumbs no-scrollbar">
+          ${p.images.map((img, i) => `
+            <button type="button" class="thumb-btn ${i === state.pdpPhoto ? "active" : ""}" onclick="state.pdpPhoto=${i};renderProductModal()">
+              <img src="${esc(img)}" alt="" />
+            </button>
+          `).join("")}
+        </div>` : ""}
+      <div>
+        <div style="display:flex;align-items:baseline;justify-content:space-between;gap:12px">
+          <div>
+            <span class="mono" style="font-size:24px;font-weight:700">${fmtPrice(v.price)}</span>
+            ${p.oldPrice ? `<span class="mono price-old">${fmtPrice(p.oldPrice)}</span>` : ""}
+          </div>
+          <a href="${esc(p.postUrl)}" target="_blank" rel="noopener noreferrer" style="font-size:12px;color:var(--gold);font-weight:600">Пост в ТГ ↗</a>
+        </div>
+        <p style="font-size:13.5px;line-height:1.55;color:var(--muted);margin:10px 0 0;white-space:pre-line">${esc(p.description)}</p>
+      </div>
+      <div>
+        <div style="font-size:12px;color:var(--muted);margin-bottom:8px">Цвет: <strong style="color:var(--text)">${esc(c.name)}</strong></div>
+        <div style="display:flex;flex-wrap:wrap;gap:8px">
+          ${p.colors.map((col, idx) => `
+            <button type="button" class="opt-btn ${idx === state.pdpColor ? "active" : ""}" style="display:inline-flex;align-items:center;gap:8px;min-height:40px" onclick="state.pdpColor=${idx};renderProductModal()">
+              <span style="width:14px;height:14px;border-radius:999px;background:${esc(col.hex)};border:1px solid rgba(128,128,128,.4)"></span>
+              ${esc(col.name)}
+            </button>
+          `).join("")}
+        </div>
+      </div>
+      <div>
+        <div style="font-size:12px;color:var(--muted);margin-bottom:8px">Конфигурация</div>
+        <div class="opt-grid">
+          ${p.variants.map((vr, idx) => `
+            <button type="button" class="opt-btn ${idx === state.pdpVariant ? "active" : ""}" onclick="state.pdpVariant=${idx};renderProductModal()">
+              <div style="font-size:12px">${esc(vr.label)}</div>
+              <div class="mono" style="font-size:11px;opacity:.8">${fmtPrice(vr.price)}</div>
+            </button>
+          `).join("")}
+        </div>
+      </div>
+      ${p.simOptions && p.simOptions.length ? `
+        <div>
+          <div style="font-size:12px;color:var(--muted);margin-bottom:8px">Версия SIM</div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap">
+            ${p.simOptions.map((s, idx) => `
+              <button type="button" class="opt-btn ${idx === state.pdpSim ? "active" : ""}" onclick="state.pdpSim=${idx};renderProductModal()">${esc(s)}</button>
+            `).join("")}
+          </div>
+        </div>` : ""}
+      ${p.tradeInMaxDiscount > 0 ? `
+        <button type="button" class="result-box" style="text-align:left" onclick="closeModal();switchTab('tradein')">
+          <div style="font-size:12.5px;font-weight:700">
+            ${state.tradeIn ? "С вашим Trade-In: от " + fmtPrice(withTi) : "Trade-In выгода до " + fmtPrice(p.tradeInMaxDiscount)}
+          </div>
+          <div style="font-size:11.5px;color:var(--muted)">Рассчитать стоимость вашего устройства →</div>
+        </button>` : ""}
+      <div class="result-box" style="font-size:12px">
+        <div style="font-weight:700">Характеристики</div>
+        <div>Процессор: ${esc(p.specs.chip)}</div>
+        <div>Экран: ${esc(p.specs.display)}</div>
+        <div>Камера / Звук: ${esc(p.specs.cameraOrAudio)}</div>
+        <div>Гарантия: ${esc(p.specs.warranty)}</div>
+      </div>
+    </div>
+    <div class="sheet-foot">
+      <button type="button" id="pdp-add-btn" class="btn-primary" style="width:100%;height:48px;border-radius:16px" onclick="addPdpToCart()">
+        В корзину · ${fmtPrice(v.price)}
+      </button>
+    </div>
+  `;
+  document.getElementById("modal-backdrop").classList.add("open");
+  syncBackButton();
+}
+
+function addPdpToCart() {
+  const p = state.catalog.products.find(x => x.id === state.activeProductId);
+  if (!p) return;
+  const v = p.variants[state.pdpVariant] || p.variants[0];
+  const c = p.colors[state.pdpColor] || p.colors[0];
+  const sim = p.simOptions ? p.simOptions[state.pdpSim] : "";
+  const key = [p.id, v.label, c.name, sim].join("::");
+  const ex = state.cart.find(x => x.key === key);
+  if (ex) ex.quantity += 1;
+  else state.cart.push({
+    key,
+    productId: p.id,
+    title: p.title,
+    image: p.images[0],
+    variantLabel: v.label,
+    colorName: c.name,
+    colorHex: c.hex,
+    simOption: sim,
+    unitPrice: v.price,
+    quantity: 1
+  });
+  saveJson("yustore_cart_v1", state.cart);
+  haptic("success");
+  const btn = document.getElementById("pdp-add-btn");
+  if (btn) {
+    btn.style.background = "#059669";
+    btn.style.color = "#fff";
+    btn.textContent = "✓ Добавлено в корзину";
+    setTimeout(() => {
+      if (btn) {
+        btn.style.background = "";
+        btn.style.color = "";
+        btn.textContent = "В корзину · " + fmtPrice(v.price);
+      }
+    }, 1200);
+  }
+  updateBadges();
+}
+
+function openCompare() {
+  const items = state.catalog.products.filter(p => state.compare.includes(p.id));
+  if (!items.length) return;
+  document.getElementById("modal-sheet").innerHTML = `
+    <div class="sheet-head">
+      <div style="font-size:15px;font-weight:700">Сравнение моделей (${items.length})</div>
+      <button type="button" class="icon-btn" onclick="closeModal()">✕</button>
+    </div>
+    <div class="sheet-body">
+      <div class="opt-grid">
+        ${items.map(p => `
+          <div class="panel" style="padding:14px;gap:10px">
+            <div class="card-media" style="border-radius:12px"><img src="${esc(p.images[0])}" alt="${esc(p.title)}" /></div>
+            <div style="font-weight:700;font-size:14px">${esc(p.title)}</div>
+            <div class="mono" style="font-size:13px;font-weight:700;color:var(--gold)">от ${fmtPrice(p.priceFrom)}</div>
+            <div style="font-size:11.5px;color:var(--muted)">${esc(p.specs.chip)}</div>
+            <div style="font-size:11.5px;color:var(--muted)">${esc(p.specs.display)}</div>
+            <button type="button" class="btn-primary" style="height:38px;width:100%" onclick="closeModal();openProduct('${esc(p.id)}')">Выбрать</button>
+          </div>
+        `).join("")}
+      </div>
+    </div>
+  `;
+  document.getElementById("modal-backdrop").classList.add("open");
+  syncBackButton();
+}
+
+function openStory(idx) {
+  haptic("light");
+  state.storyIdx = idx;
+  const s = state.catalog.stories[idx];
+  if (s && !state.seenStories.includes(s.id)) {
+    state.seenStories.push(s.id);
+    saveJson("yustore_seen_stories_v1", state.seenStories);
+  }
+  renderStory();
+}
+
+function closeStory() {
+  clearTimeout(state.storyTimer);
+  state.storyIdx = null;
+  document.getElementById("story-overlay").classList.remove("open");
+  render();
+}
+
+function renderStory() {
+  clearTimeout(state.storyTimer);
+  const ov = document.getElementById("story-overlay");
+  if (state.storyIdx === null) {
+    ov.classList.remove("open");
+    return;
+  }
+  const stories = state.catalog.stories;
+  const s = stories[state.storyIdx];
+  if (!s) {
+    closeStory();
+    return;
+  }
+  ov.classList.add("open");
+  document.getElementById("story-frame").innerHTML = `
+    <img class="story-bg" src="${esc(s.image)}" alt="${esc(s.title)}" />
+    <div class="story-scrim"></div>
+    <div style="position:relative;z-index:2;padding:14px 16px;display:flex;justify-content:space-between;align-items:center;color:#fff">
+      <div>
+        <div style="font-weight:700;font-size:15px">${esc(s.title)}</div>
+        <div style="font-size:11px;opacity:.75">@yustoreshop</div>
+      </div>
+      <button type="button" class="icon-btn" style="background:rgba(0,0,0,.4);color:#fff" onclick="closeStory()">✕</button>
+    </div>
+    <div style="position:relative;z-index:2;flex:1;display:grid;grid-template-columns:1fr 1fr">
+      <button type="button" onclick="state.storyIdx>0?openStory(state.storyIdx-1):closeStory()"></button>
+      <button type="button" onclick="state.storyIdx<${stories.length - 1}?openStory(state.storyIdx+1):closeStory()"></button>
+    </div>
+    <div style="position:relative;z-index:2;padding:20px 18px calc(24px + env(safe-area-inset-bottom));color:#fff;display:flex;flex-direction:column;gap:14px">
+      <div style="font-size:15px;font-weight:500;line-height:1.45">${esc(s.caption)}</div>
+      <div style="display:flex;gap:10px">
+        ${s.linkedProductId ? `<button type="button" class="btn-primary" style="flex:1;background:#fff;color:#111" onclick="const pid='${esc(s.linkedProductId)}';closeStory();openProduct(pid)">Смотреть в каталоге ↗</button>` : ""}
+        <a href="${esc(s.postUrl)}" target="_blank" rel="noopener noreferrer" class="btn-outline" style="color:#fff;border-color:rgba(255,255,255,.35)">Пост</a>
+      </div>
+    </div>
+  `;
+  state.storyTimer = setTimeout(() => {
+    if (state.storyIdx !== null && state.storyIdx < stories.length - 1) openStory(state.storyIdx + 1);
+    else closeStory();
+  }, 5500);
+  syncBackButton();
+}
+
+function calcTradeIn() {
+  const d = TRADE_IN_LIST[state.tiDev];
+  const c = state.tiCond === "ideal" ? 1 : state.tiCond === "good" ? 0.9 : 0.76;
+  const b = state.tiBat === "high" ? 1 : state.tiBat === "medium" ? 0.94 : 0.87;
+  return Math.round(((d.base + state.tiSto * 4500) * c * b) / 500) * 500;
+}
+
+function applyTradeIn() {
+  const d = TRADE_IN_LIST[state.tiDev];
+  state.tradeIn = {
+    deviceName: d.name,
+    storage: d.storages[state.tiSto] || d.storages[0],
+    estimatedValue: calcTradeIn()
+  };
+  saveJson("yustore_tradein_v1", state.tradeIn);
+  haptic("success");
+  switchTab("store");
+}
+
+function submitOrder(e) {
+  e.preventDefault();
+  if (!state.cart.length) return;
+  const name = (document.getElementById("ord-name")?.value || "").trim() || "Клиент Telegram";
+  const contact = (document.getElementById("ord-contact")?.value || "").trim();
+  const sub = state.cart.reduce((s, i) => s + i.unitPrice * i.quantity, 0);
+  const addons = (state.addGlass ? 1500 : 0) + (state.addCase ? 2990 : 0);
+  const ti = state.tradeIn ? state.tradeIn.estimatedValue : 0;
+  const total = Math.max(0, sub + addons - ti);
+  const num = "YS-" + Math.floor(1000 + Math.random() * 9000);
+  const lines = [
+    "Заказ #" + num + " из Mini App YuStore",
+    "Покупатель: " + name,
+    contact ? "Контакт: " + contact : "",
+    "Доставка: " + state.delivery,
+    "",
+    "Состав заказа:",
+    ...state.cart.map((i, idx) =>
+      `${idx + 1}. ${i.title} (${i.variantLabel}, ${i.colorName}${i.simOption ? ", " + i.simOption : ""}) × ${i.quantity} — ${fmtPrice(i.unitPrice * i.quantity)}`
+    ),
+    state.addGlass ? "+ Защитное стекло с поклейкой (1 500 ₽)" : "",
+    state.addCase ? "+ Защитный чехол (2 990 ₽)" : "",
+    ti > 0 ? `Trade-In (${state.tradeIn.deviceName}): −${fmtPrice(ti)}` : "",
+    "",
+    "Итого: " + fmtPrice(total)
+  ].filter(Boolean).join("\n");
+  const link = "https://t.me/yustoremanager?text=" + encodeURIComponent(lines);
+  state.orderConfirm = { num, total, link };
+  state.cart = [];
+  saveJson("yustore_cart_v1", []);
+  haptic("success");
+  render();
+  try {
+    if (tg && tg.openTelegramLink) tg.openTelegramLink(link);
+  } catch (err) {}
+}
+
+function syncBackButton() {
+  if (!tg || !tg.BackButton) return;
+  const show = state.activeProductId ||
+    state.storyIdx !== null ||
+    document.getElementById("modal-backdrop").classList.contains("open") ||
+    state.tab !== "store";
+  if (show) tg.BackButton.show();
+  else tg.BackButton.hide();
+}
+try {
+  tg && tg.BackButton && tg.BackButton.onClick(() => {
+    if (state.storyIdx !== null) closeStory();
+    else if (document.getElementById("modal-backdrop").classList.contains("open")) closeModal();
+    else if (state.tab !== "store") switchTab("store");
+  });
+} catch (e) {}
+
+function updateBadges() {
+  const cnt = state.cart.reduce((s, i) => s + i.quantity, 0);
+  const mob = document.getElementById("mob-cart-badge");
+  const desk = document.getElementById("desk-cart-count");
+  if (mob) {
+    mob.style.display = cnt > 0 ? "flex" : "none";
+    mob.textContent = cnt;
+  }
+  if (desk) desk.textContent = cnt > 0 ? "(" + cnt + ")" : "";
+  const fd = document.getElementById("fav-dot");
+  const fb = document.getElementById("fav-filter-btn");
+  if (fd) fd.style.display = state.favs.length > 0 ? "block" : "none";
+  if (fb) fb.classList.toggle("fav-active", state.onlyFav);
+  const cf = document.getElementById("compare-float");
+  const cc = document.getElementById("compare-count");
+  if (cf && cc) {
+    cf.classList.toggle("show", state.compare.length > 0 && state.tab === "store");
+    cc.textContent = state.compare.length;
+  }
+  document.querySelectorAll("[data-nav]").forEach(el =>
+    el.classList.toggle("active", el.getAttribute("data-nav") === state.tab)
+  );
+}
+
+function render() {
+  const main = document.getElementById("app-main");
+  const tgUserName = tg && tg.initDataUnsafe && tg.initDataUnsafe.user && tg.initDataUnsafe.user.first_name;
+
+  if (state.tab === "store") {
+    const q = state.search.trim().toLowerCase();
+    let list = state.catalog.products.filter(p => {
+      if (state.cat !== "all" && p.category !== state.cat) return false;
+      if (state.onlyFav && !state.favs.includes(p.id)) return false;
+      if (q && !(p.title + " " + p.subtitle + " " + p.description).toLowerCase().includes(q)) return false;
+      return true;
+    });
+    if (state.sort === "price_asc") list = [...list].sort((a, b) => a.priceFrom - b.priceFrom);
+    if (state.sort === "price_desc") list = [...list].sort((a, b) => b.priceFrom - a.priceFrom);
+
+    main.innerHTML = `
+      ${state.searchOpen ? `
+        <div class="search-box">
+          <input class="search-input" type="search" placeholder="Поиск iPhone, MacBook, Dyson..." value="${esc(state.search)}" oninput="state.search=this.value;render()" autofocus />
+        </div>` : ""}
+      <div class="stories-row no-scrollbar">
+        ${state.catalog.stories.map((s, idx) => `
+          <button type="button" class="story-btn" onclick="openStory(${idx})">
+            <div class="story-ring ${state.seenStories.includes(s.id) ? "seen" : ""}">
+              <span class="story-ring-spin"></span>
+              <div class="story-thumb"><img src="${esc(s.image)}" alt="${esc(s.title)}" loading="lazy" /></div>
+            </div>
+            <span class="story-label">${esc(s.title)}</span>
+          </button>
+        `).join("")}
+      </div>
+      <section class="hero-wrap">
+        <div class="hero-card">
+          <div class="polo-bar"><div class="polo-shimmer"></div></div>
+          <div class="hero-grid">
+            <div class="hero-copy">
+              <div class="hero-kicker">${tgUserName ? "Привет, " + esc(tgUserName) : "YuStore Boutique"} · Только оригинал Apple</div>
+              <h1 class="hero-title font-display">Флагманская техника с ценами из канала</h1>
+              <p class="hero-desc">iPhone 18 Pro, складной iPhone Duo, MacBook Neo и гаджеты Dyson. Запечатанные устройства, Trade-In и доставка по России.</p>
+              <div class="hero-cta-row">
+                <button type="button" class="btn-primary" onclick="openProduct('iphone-18-pro')">Выбрать iPhone 18 Pro →</button>
+                <button type="button" class="btn-outline" onclick="switchTab('tradein')">Оценить Trade-In</button>
+              </div>
+              <div class="hero-proof">Гарантия 1 год · ${esc(state.catalog.channel.hours)}</div>
+            </div>
+            <div class="hero-media">
+              <img src="./images/hero.jpg" alt="YuStore Flagship" />
+            </div>
+          </div>
+        </div>
+      </section>
+      ${state.tradeIn ? `
+        <div class="panel-wrap" style="padding-top:0">
+          <div class="result-box" style="flex-direction:row;align-items:center;justify-content:space-between;padding:10px 14px;font-size:12px">
+            <span>Trade-In (${esc(state.tradeIn.deviceName)}): <strong class="mono" style="color:var(--gold)">−${fmtPrice(state.tradeIn.estimatedValue)}</strong></span>
+            <button type="button" style="text-decoration:underline;color:var(--muted)" onclick="state.tradeIn=null;saveJson('yustore_tradein_v1',null);render()">Сбросить</button>
+          </div>
+        </div>` : ""}
+      <div class="cats-row no-scrollbar">
+        ${CATEGORIES.map(c => `
+          <button type="button" class="cat-btn ${state.cat === c.id ? "active" : ""}" onclick="haptic('sel');state.cat='${c.id}';render()">${esc(c.label)}</button>
+        `).join("")}
+      </div>
+      <div class="meta-bar">
+        <span>${state.onlyFav ? "Избранное" : "Каталог"} · <span class="mono">${list.length}</span></span>
+        <div class="sort-group">
+          <button type="button" class="sort-btn ${state.sort === "featured" ? "active" : ""}" onclick="state.sort='featured';render()">Новинки</button>
+          <button type="button" class="sort-btn ${state.sort === "price_asc" ? "active" : ""}" onclick="state.sort='price_asc';render()">Дешевле</button>
+          <button type="button" class="sort-btn ${state.sort === "price_desc" ? "active" : ""}" onclick="state.sort='price_desc';render()">Дороже</button>
+        </div>
+      </div>
+      <div class="grid">
+        ${list.map(p => `
+          <article class="card">
+            <div class="card-media" onclick="openProduct('${esc(p.id)}')">
+              <img src="${esc(p.images[0])}" alt="${esc(p.title)}" loading="lazy" />
+              <div class="card-actions">
+                <button type="button" class="mini-pill-btn ${state.compare.includes(p.id) ? "active" : ""}" onclick="toggleCompare('${esc(p.id)}',event)" aria-label="Сравнить">⇄</button>
+                <button type="button" class="mini-pill-btn ${state.favs.includes(p.id) ? "fav" : ""}" onclick="toggleFav('${esc(p.id)}',event)" aria-label="Избранное">${state.favs.includes(p.id) ? "♥" : "♡"}</button>
+              </div>
+            </div>
+            <button type="button" class="card-body" onclick="openProduct('${esc(p.id)}')">
+              <div>
+                <div class="card-kicker">
+                  <span>${esc(p.variants[0]?.label || "")}</span>
+                  ${p.isNewDrop ? `<span class="card-new">Новинка</span>` : ""}
+                </div>
+                <h3 class="card-title">${esc(p.title)}</h3>
+                <p class="card-sub">${esc(p.subtitle)}</p>
+              </div>
+              <div class="card-foot">
+                <div>
+                  <span class="price-now mono">от ${fmtPrice(p.priceFrom)}</span>
+                  ${p.oldPrice ? `<span class="price-old mono">${fmtPrice(p.oldPrice)}</span>` : ""}
+                </div>
+                <div class="swatches">
+                  ${p.colors.slice(0, 3).map(c => `<span class="swatch-dot" style="background:${esc(c.hex)}"></span>`).join("")}
+                </div>
+              </div>
+            </button>
+          </article>
+        `).join("")}
+      </div>
+      <footer class="footer">
+        <span>YuStore · ${esc(state.catalog.channel.hours)} · ${esc(state.catalog.channel.whatsapp)}</span>
+        <div style="display:flex;gap:14px">
+          <a href="https://t.me/yustoreshop" target="_blank" rel="noopener noreferrer">@yustoreshop</a>
+          <a href="https://t.me/yustoremanager" target="_blank" rel="noopener noreferrer">@yustoremanager</a>
+        </div>
+      </footer>
+    `;
+  } else if (state.tab === "tradein") {
+    const d = TRADE_IN_LIST[state.tiDev];
+    const val = calcTradeIn();
+    main.innerHTML = `
+      <div class="panel-wrap">
+        <div class="panel">
+          <div>
+            <div style="font-size:12px;color:var(--gold);font-weight:700">Выкуп и обмен за 15 минут</div>
+            <h2 class="font-display" style="margin:4px 0;font-size:24px">Калькулятор Trade-In</h2>
+            <p style="margin:0;font-size:12.5px;color:var(--muted)">Сдайте старую технику Apple в счёт покупки новой.</p>
+          </div>
+          <div class="opt-grid">
+            ${TRADE_IN_LIST.map((it, idx) => `
+              <button type="button" class="opt-btn ${idx === state.tiDev ? "active" : ""}" onclick="state.tiDev=${idx};state.tiSto=0;render()">${esc(it.name)}</button>
+            `).join("")}
+          </div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap">
+            ${d.storages.map((s, idx) => `
+              <button type="button" class="opt-btn ${idx === state.tiSto ? "active" : ""}" onclick="state.tiSto=${idx};render()">${esc(s)}</button>
+            `).join("")}
+          </div>
+          <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px">
+            <button type="button" class="opt-btn ${state.tiCond === "ideal" ? "active" : ""}" onclick="state.tiCond='ideal';render()">Идеал</button>
+            <button type="button" class="opt-btn ${state.tiCond === "good" ? "active" : ""}" onclick="state.tiCond='good';render()">Хорошее</button>
+            <button type="button" class="opt-btn ${state.tiCond === "fair" ? "active" : ""}" onclick="state.tiCond='fair';render()">Следы</button>
+          </div>
+          <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px">
+            <button type="button" class="opt-btn ${state.tiBat === "high" ? "active" : ""}" onclick="state.tiBat='high';render()">АКБ 90%+</button>
+            <button type="button" class="opt-btn ${state.tiBat === "medium" ? "active" : ""}" onclick="state.tiBat='medium';render()">85–89%</button>
+            <button type="button" class="opt-btn ${state.tiBat === "low" ? "active" : ""}" onclick="state.tiBat='low';render()">Ниже 85%</button>
+          </div>
+          <div class="result-box">
+            <div style="display:flex;justify-content:space-between;align-items:center">
+              <span style="font-size:12px;color:var(--muted)">Оценка Trade-In</span>
+              <span class="mono" style="font-size:22px;font-weight:700">~ ${fmtPrice(val)}</span>
+            </div>
+            <button type="button" class="btn-primary" style="width:100%" onclick="applyTradeIn()">Применить скидку в витрине</button>
+          </div>
+        </div>
+      </div>
+    `;
+  } else if (state.tab === "purchases") {
+    main.innerHTML = `
+      <div class="panel-wrap">
+        <div style="margin-bottom:14px">
+          <div style="font-size:12px;color:var(--gold);font-weight:700">Лента из @yustoreshop</div>
+          <h2 class="font-display" style="margin:4px 0 0;font-size:24px">Ваши покупки и отзывы (${state.catalog.purchases.length})</h2>
+        </div>
+        <div class="grid" style="padding:0">
+          ${state.catalog.purchases.map(item => `
+            <article class="card">
+              <div class="card-media"><img src="${esc(item.images[0])}" alt="${esc(item.title)}" loading="lazy" /></div>
+              <div class="card-body">
+                <div>
+                  <div class="card-kicker"><span>${esc(item.tag)}</span></div>
+                  <h3 class="card-title">${esc(item.title)}</h3>
+                  <p class="card-sub" style="-webkit-line-clamp:3">${esc(item.text)}</p>
+                </div>
+                <div class="card-foot">
+                  <a href="${esc(item.postUrl)}" target="_blank" rel="noopener noreferrer" style="font-size:12px;color:var(--gold);font-weight:600">Пост в ТГ ↗</a>
+                </div>
+              </div>
+            </article>
+          `).join("")}
+        </div>
+      </div>
+    `;
+  } else if (state.tab === "cart") {
+    if (state.orderConfirm) {
+      main.innerHTML = `
+        <div class="panel-wrap">
+          <div class="panel" style="text-align:center;max-width:460px;margin:20px auto">
+            <h2 class="font-display" style="margin:0;font-size:24px">Заказ #${esc(state.orderConfirm.num)}</h2>
+            <div class="mono" style="font-size:18px;font-weight:700">Итого: ${fmtPrice(state.orderConfirm.total)}</div>
+            <p style="font-size:13px;color:var(--muted);margin:0">Отправьте чек менеджеру @yustoremanager в Telegram для подтверждения доставки.</p>
+            <a href="${esc(state.orderConfirm.link)}" target="_blank" rel="noopener noreferrer" class="btn-primary">Отправить @yustoremanager ↗</a>
+            <button type="button" class="btn-outline" onclick="switchTab('store')">Вернуться в витрину</button>
+          </div>
+        </div>
+      `;
+    } else if (!state.cart.length) {
+      main.innerHTML = `
+        <div class="panel-wrap">
+          <div class="panel" style="text-align:center;max-width:420px;margin:24px auto">
+            <h2 class="font-display" style="margin:0">Корзина пуста</h2>
+            <p style="margin:0;font-size:13px;color:var(--muted)">Выберите технику Apple или аксессуары в витрине YuStore.</p>
+            <button type="button" class="btn-primary" onclick="switchTab('store')">Перейти в витрину</button>
+          </div>
+        </div>
+      `;
+    } else {
+      const sub = state.cart.reduce((s, i) => s + i.unitPrice * i.quantity, 0);
+      const addons = (state.addGlass ? 1500 : 0) + (state.addCase ? 2990 : 0);
+      const ti = state.tradeIn ? state.tradeIn.estimatedValue : 0;
+      const total = Math.max(0, sub + addons - ti);
+      main.innerHTML = `
+        <form class="panel-wrap" onsubmit="submitOrder(event)">
+          <div class="panel">
+            <h2 class="font-display" style="margin:0;font-size:24px">Ваш заказ</h2>
+            ${state.cart.map(i => `
+              <div class="result-box" style="flex-direction:row;align-items:center;justify-content:space-between;padding:10px 12px">
+                <div style="min-width:0;flex:1">
+                  <div style="font-weight:700;font-size:13.5px">${esc(i.title)}</div>
+                  <div style="font-size:11.5px;color:var(--muted)">${esc(i.colorName)} · ${esc(i.variantLabel)}</div>
+                  <div class="mono" style="font-size:13px;font-weight:700;margin-top:4px">${fmtPrice(i.unitPrice * i.quantity)}</div>
+                </div>
+                <div style="display:flex;align-items:center;gap:6px">
+                  <button type="button" class="opt-btn" style="min-height:32px;padding:0 10px" onclick="const x=state.cart.find(z=>z.key==='${esc(i.key)}');if(x){x.quantity--;if(x.quantity<=0)state.cart=state.cart.filter(z=>z.key!==x.key);saveJson('yustore_cart_v1',state.cart);render();}">−</button>
+                  <span class="mono" style="font-size:12px">${i.quantity}</span>
+                  <button type="button" class="opt-btn" style="min-height:32px;padding:0 10px" onclick="const x=state.cart.find(z=>z.key==='${esc(i.key)}');if(x){x.quantity++;saveJson('yustore_cart_v1',state.cart);render();}">+</button>
+                </div>
+              </div>
+            `).join("")}
+            <label style="display:flex;justify-content:space-between;font-size:12.5px;cursor:pointer">
+              <span><input type="checkbox" ${state.addGlass ? "checked" : ""} onchange="state.addGlass=this.checked;render()" /> Защитное стекло с поклейкой</span>
+              <span class="mono">+1 500 ₽</span>
+            </label>
+            <label style="display:flex;justify-content:space-between;font-size:12.5px;cursor:pointer">
+              <span><input type="checkbox" ${state.addCase ? "checked" : ""} onchange="state.addCase=this.checked;render()" /> Защитный чехол Pitaka / кожаный</span>
+              <span class="mono">+2 990 ₽</span>
+            </label>
+            <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:6px">
+              ${["Курьер по Москве", "СДЭК по РФ", "Самовывоз"].map(d => `
+                <button type="button" class="opt-btn ${state.delivery === d ? "active" : ""}" style="text-align:center;font-size:11.5px" onclick="state.delivery='${d}';render()">${d}</button>
+              `).join("")}
+            </div>
+            <input id="ord-name" class="search-input" placeholder="Ваше имя" value="${esc(tgUserName || "")}" />
+            <input id="ord-contact" class="search-input" placeholder="Телефон или @username" />
+            <div style="display:flex;justify-content:space-between;align-items:center;padding-top:8px;border-top:1px solid var(--border)">
+              <span style="font-size:13px;color:var(--muted)">Итого</span>
+              <span class="mono" style="font-size:20px;font-weight:700">${fmtPrice(total)}</span>
+            </div>
+            <button type="submit" class="btn-primary" style="width:100%;height:48px">Оформить заказ в Telegram</button>
+          </div>
+        </form>
+      `;
+    }
+  }
+  updateBadges();
+  syncBackButton();
+}
+
+render();
+  </script>
+</body>
+</html>
